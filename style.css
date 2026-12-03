@@ -1,0 +1,518 @@
+:root{--bk:#000;--ch:#111;--dg:#242424;--wh:#fff;--si:#b8bcc4;--ice:#9fc4ff;--d:"Bricolage Grotesque","Arial Black",Impact,sans-serif;--b:"Manrope",system-ui,Arial,sans-serif;--e:cubic-bezier(.77,0,.18,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:120px}
+body{margin:0;min-height:100%;background:radial-gradient(60vw 45vw at 88% 6%,#2b3a5acc,#0000 62%) fixed,radial-gradient(50vw 40vw at 4% 55%,#34343f99,#0000 62%) fixed,var(--bk);color:var(--wh);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:.96;margin:0;text-transform:uppercase;letter-spacing:-.035em}
+.big{font-size:clamp(2.6rem,8vw,7.6rem)}.mid{font-size:clamp(2rem,4.8vw,4.2rem)}
+p{margin:0 0 1em;max-width:60ch;color:#d4d6da}
+.w{padding:0 clamp(20px,5vw,72px)}
+section{padding:clamp(72px,11vw,160px) 0}
+.body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#000;z-index:60}
+/* nav */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 28px;margin-top:14px}header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:#2c2c32a6;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid #ffffff2a;box-shadow:0 18px 40px #0009,inset 0 1px 0 #ffffff33}
+.logo img{height:clamp(38px,3.8vw,50px);width:auto;display:block}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+nav a.l{position:relative;font-size:13px;font-weight:700;letter-spacing:.16em;padding:13px 24px;display:inline-block;border:1px solid transparent;border-radius:999px;color:var(--si);transition:color .3s,border-color .3s,background .3s}nav a.l.on{color:#fff;border-color:#ffffff55;background:#ffffff10}@media (hover:hover){nav a.l:hover{color:#fff;border-color:#ffffff55;background:#ffffff10}}
+nav a.l::after{display:none}/* same hover look as ABOUT / CONTACT US: soft outlined pill, white text */
+nav li.has:hover>a.l,nav li.has:has(:focus-visible)>a.l{background:#ffffff10;color:#fff;border-color:#ffffff55}.dd::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+nav a.l.on::after,nav li:focus-within>a.l::after{transform:scaleX(1);transform-origin:left}
+@media (hover:hover){
+nav a.l:hover::after{transform:scaleX(1);transform-origin:left}}
+nav li{position:relative}
+.dd{position:absolute;top:calc(100% + 14px);left:0;min-width:270px;padding:10px;background:#16161dcc;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid #ffffff26;border-radius:18px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.35s var(--e)}
+/* open on hover, or on keyboard focus only (a mouse click used to leave the menu stuck open) */
+li:hover>.dd,li:has(:focus-visible)>.dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:14px 20px;border-radius:12px;color:#d8dae0;font-size:16px;transition:background .3s,color .3s}@media (hover:hover){.dd a:hover{background:#ffffff14;color:#fff}}
+.dd b{font:800 24px/1.1 var(--d);text-transform:uppercase;display:block;margin-bottom:4px}.dd small{color:var(--si);font-size:13px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff30;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--e),opacity .3s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){.burger{display:flex}nav{position:fixed;inset:0;background:#000;padding:90px 28px 40px;transform:translateY(-100%);transition:transform .6s var(--e);overflow:auto}nav.open{transform:none}nav ul{flex-direction:column;align-items:flex-start;gap:6px}nav a.l{font:800 38px/1.1 var(--d);letter-spacing:-.02em;text-transform:uppercase;padding:6px 0;border:0;border-radius:0;background:none;color:#fff}nav a.l.on{border:0;background:none;color:var(--si)}@media (hover:hover){nav a.l:hover{border:0;background:none;color:var(--si)}}nav li.has:hover>a.l,nav li.has:focus-within>a.l{background:none;color:#fff;border:0}.dd{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none;padding:0 0 10px 14px;min-width:0}.dd a{padding:6px 0}.dd::before{display:none}.dd a{padding:8px 0;font-size:20px;color:#b8bcc4;border-radius:0}.dd small{display:none}.burger{position:relative;z-index:70}header{z-index:65}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .beam{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(0);animation:beam 1.2s .3s var(--e) forwards}
+#intro .box{position:relative;width:min(560px,80vw);text-align:center}
+#intro .star{width:70px;height:auto;margin:0 auto 26px;display:block;opacity:0;transform:scale(.3) rotate(-90deg);animation:star 1.3s 1s var(--e) forwards;filter:drop-shadow(0 0 18px #fff8)}
+#intro img.lg{width:100%;display:block;clip-path:inset(0 50% 0 50%);animation:wipe 1.3s 1.9s var(--e) forwards}
+#intro button{position:absolute;right:clamp(20px,4vw,48px);bottom:calc(28px + env(safe-area-inset-bottom,0px));background:none;border:0;color:var(--si);font:500 13px var(--b);letter-spacing:.14em;cursor:pointer;padding:12px}
+@keyframes beam{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.15}}
+@keyframes star{to{opacity:1;transform:none}}@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+/* wipe */
+#wipe{position:fixed;inset:0;background:#fff;z-index:90;transform:translateY(100%);pointer-events:none}
+#wipe.in{transition:transform .5s var(--e);transform:none}
+#wipe.out{transition:transform .5s var(--e);transform:translateY(-100%)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(48px,7vw,90px);overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.stage{position:absolute;inset:0;z-index:-3;background:linear-gradient(#ffffff0b 1px,#0000 1px) 0 0/84px 84px,linear-gradient(90deg,#ffffff0b 1px,#0000 1px) 0 0/84px 84px,radial-gradient(ellipse 60% 70% at 70% 35%,#2a2e36 0,#0000 70%),radial-gradient(ellipse 40% 50% at 20% 80%,#1a1c20 0,#0000 70%),#050505;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-2%,1%)}}
+.spot{position:absolute;top:-10%;right:14%;width:2px;height:120%;background:linear-gradient(#fff0,#fff8 40%,#fff0);transform:rotate(18deg);filter:blur(1px);z-index:-1;opacity:.5}
+.spot.b{right:34%;transform:rotate(-12deg);opacity:.25}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bigstar{position:absolute;right:-6vw;top:12vh;width:min(60vw,640px);opacity:.1;z-index:-1;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ph{position:relative;background:linear-gradient(140deg,#1b1d22,#0b0b0c 60%,#25282e);overflow:hidden}
+.ph::after{content:"Placeholder image — replace with official photo";position:absolute;left:14px;bottom:12px;font-size:12px;color:#8a8f98}
+.ph::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 200deg at 60% 40%,#0000,#ffffff14,#0000 40%);}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.wd>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--e) forwards;animation-delay:calc(var(--i)*70ms + var(--s,0ms))}
+@keyframes up{to{transform:none}}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:16px 30px;font-weight:700;font-size:13px;letter-spacing:.14em;border-radius:999px;border:1px solid #fff;background:#fff;color:#000;transition:background .3s,color .3s,transform .2s;cursor:pointer;font-family:var(--b)}
+@media (hover:hover){
+.btn:hover{background:transparent;color:#fff}}.btn:active{transform:scale(.97)}.btn.g{background:#ffffff14;color:#fff;border-color:#ffffff40;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}@media (hover:hover){.btn.g:hover{background:#fff;color:#000}}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid #222;padding:20px 0;background:#000}.mq div{display:inline-block;animation:mq 34s linear infinite;font:800 clamp(1.7rem,3.6vw,3.1rem)/1 var(--d);text-transform:uppercase;letter-spacing:-.03em}.mq span{margin-right:2.5rem}.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #8a8f98}@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s var(--e)}.rv.vis{opacity:1;transform:none}
+.light{background:#f4f4f2;color:#000}.light p{color:#2a2a2a}
+/* acts */
+.acts{display:grid;grid-template-columns:1.8fr 1fr;gap:10px;padding:0 10px}
+.act{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:36px;overflow:hidden;isolation:isolate}
+.act .ph{position:absolute;inset:0;z-index:-1;transition:transform 1.4s var(--e)}
+.act:focus-visible .ph{transform:scale(1.06)}
+@media (hover:hover){
+.act:hover .ph{transform:scale(1.06)}}
+.act h3{font-size:clamp(2.3rem,5.2vw,4.6rem)}.act small{display:block;color:var(--si);margin-top:10px;font-size:15px}
+.act.solo .ph{background:linear-gradient(200deg,#2b2f38,#080808 55%,#16181c)}
+@media(max-width:760px){.acts{grid-template-columns:1fr}.act{min-height:60vh}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid #333}
+.vals div{padding:30px 28px 30px 0;border-bottom:1px solid #333}.vals h3{font-size:1.7rem;margin-bottom:10px}
+.light .vals,.light .vals div{border-color:#ccc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.card{display:block}.card .ph{aspect-ratio:16/10;margin-bottom:16px;transition:transform .8s var(--e)}@media (hover:hover){.card:hover .ph{transform:scale(1.02)}}
+.card h3{font-size:1.7rem;margin-bottom:8px}.meta{font-size:14px;color:var(--si)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 44px}.tabs button{border-radius:999px;background:#ffffff10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff30;color:#fff;padding:10px 20px;font:500 14px var(--b);cursor:pointer;transition:.3s}.tabs button[aria-pressed=true]{background:#fff;color:#000}@media (hover:hover){.tabs button:hover{background:#fff;color:#000}}
+.mhead{padding-top:160px;padding-bottom:0}
+.empty{border:1px dashed #444;padding:36px;color:var(--si)}
+.pg{padding-top:140px}
+form{display:grid;gap:22px;max-width:640px}label{display:block;font-size:14px;color:var(--si);margin-bottom:8px}
+input,select,textarea{width:100%;background:#ffffff0f;border:1px solid #ffffff2e;color:#fff;padding:15px 18px;font:inherit;border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}input:focus,select:focus,textarea:focus{border-color:#fff;outline:0}
+[aria-invalid=true]{border-color:#ff7b7b}.er{color:#ff9b9b;font-size:14px;min-height:1.2em;margin-top:6px}
+.ok{border:1px solid #fff;padding:28px;max-width:640px}
+footer{margin:10px;border:1px solid #ffffff1f;border-radius:24px;background:#ffffff0a;backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);padding:56px 0 40px;color:var(--si);font-size:14px}.soc{display:flex;gap:12px;margin:0 0 18px}.soc a{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff30;color:#fff;transition:background .3s,color .3s}@media (hover:hover){.soc a:hover{background:#fff;color:#000}}.soc svg{width:21px;height:21px;fill:currentColor}footer .logo img{height:clamp(46px,5vw,64px);margin-bottom:18px}
+footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}@media (hover:hover){footer a:hover{color:#fff}}
+.tag{font-style:italic;font-weight:600;color:#fff}.ph{border-radius:16px}.act .ph{border-radius:22px}.act{border-radius:22px}.act>div{padding:22px 26px;background:#ffffff14;backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid #ffffff2a;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff33;width:min(100%,520px)}.act.group>div{width:100%}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.chips i{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:10px;font-style:normal;font-size:12px;color:#c9ccd2;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px}.ok{border-radius:20px;background:#ffffff0f;backdrop-filter:blur(16px)}.mq{backdrop-filter:blur(10px)}.join{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:clamp(28px,4vw,56px);border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(135deg,#ffffff18,#ffffff08);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff33}.join h2{margin-bottom:14px}.join p{margin:0;color:var(--si);max-width:46ch}.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--si)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--si)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.wd>span{transform:none}.rv{opacity:1;transform:none}.mq div{animation:none!important}}
+/* mobile menu: top-level only, tap BL4ZE C0AT / SUHAN to drop down their links */
+@media(max-width:860px){
+nav ul{width:100%;align-items:stretch;gap:0}
+nav li{width:100%;border-bottom:1px solid #ffffff1c}
+nav li:last-child{border-bottom:0}
+nav li>a.l{padding:20px 0}
+nav li.has>a.l{display:flex;align-items:center;justify-content:space-between;width:100%}
+nav li.has>a.l::after{content:"";display:block!important;flex:none;width:40px;height:40px;margin:0;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transform:none!important;transform-origin:center!important;transition:transform .4s var(--e),background-color .3s,border-color .3s}
+nav li.has.open>a.l::after{transform:rotate(180deg)!important;background-color:#ffffff24;border-color:#ffffff66}
+nav li.has>.dd,nav li.has:hover>.dd,nav li.has:focus-within>.dd{max-height:0;overflow:hidden;padding:0 0 0 2px;opacity:0;visibility:hidden;transition:max-height .45s var(--e),opacity .3s,padding .3s,visibility 0s .45s}
+nav li.has.open>.dd{max-height:420px;padding:0 0 18px 2px;opacity:1;visibility:visible;transition:max-height .45s var(--e),opacity .3s .05s,padding .3s,visibility 0s}
+nav li.has.open>.dd a{padding:9px 0}
+}
+/* footer: roomier, professional layout (same glass look) */
+footer{padding:clamp(56px,7vw,96px) 0 0;margin-bottom:0}body::after{content:"";display:block;height:calc(clamp(40px,6vw,72px) + env(safe-area-inset-bottom,0px))}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(40px,6vw,96px)}
+.fbrand .logo img{margin-bottom:26px}
+footer .tag{font-size:17px;line-height:1.5;margin:0 0 12px;max-width:26ch}
+footer .fbrand p{margin:0}
+footer h4{margin:0 0 26px;font:700 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.flinks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.flinks a{font-size:15px;color:var(--si);transition:color .3s}@media (hover:hover){.flinks a:hover{color:#fff}}
+.fsoc .soc{margin:0 0 24px}
+.fsoc p{margin:0;font-size:13px;line-height:1.7;max-width:30ch}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(48px,6vw,80px);padding:28px 0 32px;border-top:1px solid #ffffff1f;font-size:13px}
+.fbar p{margin:0}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr;gap:44px}footer{padding-top:52px}.fbar{flex-direction:column;padding:24px 0 28px}}
+
+/* footer: equal spacing above/below the box and equal padding inside it */
+:root{--fp:clamp(48px,5.5vw,76px);--fg:clamp(28px,4vw,56px)}
+footer{margin-top:var(--fg);margin-bottom:0;padding-top:var(--fp);padding-bottom:0}
+.fbar{padding-bottom:calc(var(--fp) - 4px)}
+body::after{height:calc(var(--fg) + env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){footer{padding-top:var(--fp)}.fbar{padding-bottom:calc(var(--fp) - 4px)}}
+
+/* artist page buttons: current page highlighted */
+.btn.g[aria-current=page]{background:#fff;color:#000;border-color:#fff}
+@media (hover:hover){
+.btn.g[aria-current=page]:hover{background:#ffffffd9}}
+@media(max-width:520px){.btns .btn.g{padding:14px 22px;font-size:12px}}
+
+/* artist page buttons: same space above and below the row */
+:root{--pg:clamp(48px,6vw,88px)}
+section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
+.pnav .btns{margin:0}
+
+/* home: artist tile wall (hover = tile grows, neighbours shift, name tag follows the cursor) */
+.wallsec{padding:clamp(56px,9vw,128px) 0;background:#000;overflow:hidden}
+.wall{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,5vw,72px);padding:clamp(28px,5vw,72px) 0}
+.wt{position:relative;z-index:1;width:var(--w);align-self:var(--al);margin-top:var(--my,0)}
+.wt.hv{z-index:3}
+.tile{position:relative;display:block;width:100%;aspect-ratio:var(--ar);transition:transform .7s var(--e);will-change:transform;outline-offset:6px}
+.tile .ph,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;aspect-ratio:auto;z-index:0;transform:none;transition:none}
+.tile .ph{border:1px solid #ffffff1f;background:linear-gradient(150deg,#2b2f38,#0c0d0f 62%,#1a1d22)}
+.wtag{position:absolute;left:0;top:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .25s;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:800 13px/1 var(--d);text-transform:uppercase;letter-spacing:.02em;will-change:transform}
+.wtag b,.wtag span{display:block;background:#fff;color:#000;padding:6px 9px}
+.wtag span{font-weight:600}
+.wall.tg .wtag{opacity:1}
+@media(hover:hover){
+ .wall[data-h] .wt.hv .tile{transform:scale(1.22)}
+ .wall[data-h] .wt:not(.hv) .tile{transform:translateX(var(--sx,0)) scale(.95)}
+}
+@media(max-width:700px){.wall{gap:3%;padding:36px 0}.wt{width:calc(var(--w)*1.42);margin-top:0}.wtag{display:none}.tile .ph::after{font-size:10px;line-height:1.3;left:8px;right:8px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.tile .ph,.tile img{border-radius:0}
+
+/* member / artist profile cards */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(22px,3vw,40px)}
+.mgrid.one{grid-template-columns:minmax(0,560px)}
+.mcard{display:flex;flex-direction:column;border:1px solid #ffffff1f;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#ffffff0d,#ffffff04)}
+.mpic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0b0c}
+.mpic img,.mpic .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;aspect-ratio:auto;border-radius:0;z-index:0;transform:none}
+.mbody{padding:clamp(22px,2.6vw,34px)}
+.mno{font:600 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--si);margin:0 0 10px}
+.mbody h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.05;margin:0 0 22px}
+.mh{font:700 12px var(--b);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid #ffffff2a}
+.mbody dl{margin:0}
+.mbody dl>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 18px;padding:13px 0;border-bottom:1px solid #ffffff14}
+.mbody dl>div:last-child{border-bottom:0}
+.mbody dt{font-size:13px;color:var(--si);letter-spacing:.04em}
+.mbody dd{margin:0;font-size:15px;color:#fff;line-height:1.5}
+@media(max-width:520px){.mbody dl>div{grid-template-columns:1fr;gap:2px}}
+
+/* new artist page (#/artist/<id>): hero photo, name, text, links, scattered member tiles, tap a tile for the profile */
+.ahero{position:relative;height:clamp(300px,62vh,680px);overflow:hidden}
+.ahero .ph,.ahero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;aspect-ratio:auto;border-radius:0;z-index:0;transform:none}
+.ahero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#0000,#000);pointer-events:none}
+.ainfo{padding:clamp(34px,5vw,72px) 0 clamp(26px,4vw,52px)}
+.adesc{max-width:78ch;margin-top:22px;font-size:clamp(16px,1.3vw,18px);color:#d4d6da}
+.alinks{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:28px}
+.alinks a{font:600 13px var(--b);letter-spacing:.14em;text-transform:uppercase;color:#cfd2d8;transition:color .3s}
+@media (hover:hover){
+.alinks a:hover{color:#fff}}
+.awall{padding:clamp(20px,4vw,56px) 0 clamp(70px,9vw,130px)}
+.mwall{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.2vw,18px);align-items:start}
+.mt{position:relative;display:block;z-index:1;grid-column:var(--c)/span var(--s);grid-row:var(--r);margin-top:var(--y,0);cursor:pointer;outline-offset:5px}
+.mt.hv{z-index:3}
+.mti{display:block;position:relative;transition:transform .7s var(--e),opacity .5s}
+.mpicw{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:#0b0b0c}
+.mpicw .ph,.mpicw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;aspect-ratio:auto;border-radius:0;z-index:0;transform:none;transition:transform .9s var(--e)}
+.mpicw .ph::after{font-size:10px;left:8px;right:8px;bottom:30px;line-height:1.3}
+.mt:focus-visible .mpicw>*{transform:scale(1.05)}
+@media (hover:hover){
+.mt:hover .mpicw>*{transform:scale(1.05)}}
+.lab{position:absolute;background:#000;color:#fff;font:800 clamp(10px,1.05vw,13px)/1 var(--d);text-transform:uppercase;letter-spacing:.02em;padding:6px 9px;z-index:2}
+.lab.tl{left:0;top:0}.lab.br{right:0;bottom:0}
+@media(max-width:700px){
+ .mwall{grid-template-columns:repeat(2,1fr)}
+ .mt{grid-column:auto;grid-row:auto;margin-top:0}
+ .mt:nth-child(even){margin-top:34px}
+ .mwall.one .mt{grid-column:1/span 2;margin-top:0}
+}
+
+@media(hover:hover){
+ .mwall[data-h] .mt.hv .mti{transform:scale(1.14)}
+ .mwall[data-h] .mt:not(.hv) .mti{transform:translateX(var(--sx,0)) scale(.96);opacity:.55}
+}
+/* member page */
+.mpage{padding-top:150px;padding-bottom:clamp(70px,9vw,130px)}
+.mpback{margin-bottom:clamp(22px,3vw,40px)}
+.mpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.mppic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0b0c;border-radius:22px}
+.mppic .ph,.mppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;aspect-ratio:auto;border-radius:0;z-index:0;transform:none}
+.mpinfo{padding:0}
+.mpinfo h1{margin:0 0 26px;font-size:clamp(2.4rem,5.5vw,5rem);line-height:1}
+.mpsw{margin-top:clamp(36px,5vw,64px)}
+@media(max-width:860px){.mpgrid{grid-template-columns:1fr}.mpage{padding-top:130px}}
+
+/* footer: Latest drop column, text social links, back to top */
+.fgrid{grid-template-columns:1.5fr .85fr .85fr 1.3fr}
+.fbrand .soc{margin:26px 0 0}
+.fnote{margin:18px 0 0;font-size:13px}
+.flatest .fld-t{font:800 clamp(1.3rem,2vw,1.7rem)/1.15 var(--d);color:#fff;margin:0 0 8px}
+.flatest .fld-d{margin:0 0 24px;font-size:15px;line-height:1.55;max-width:30ch}
+.fbar{align-items:center}
+.fbar .btn{white-space:nowrap}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.fbrand,.flatest{grid-column:1/-1}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr;gap:44px}.fbrand,.flatest{grid-column:auto}.fbar{align-items:flex-start}}
+
+/* artist Project page: category menu (stroke on the bottom only) */
+.ptabs{display:flex;gap:clamp(20px,3.2vw,44px);margin-top:clamp(30px,4vw,48px);border-bottom:1px solid #ffffff2b;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:0 0 16px;color:var(--si);font:600 13px var(--b);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+@media (hover:hover){
+.ptabs button:hover{color:#fff;border-bottom-color:#ffffff59}}
+.ptabs button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
+.agrid{margin-top:clamp(30px,4vw,48px)}
+.agrid.in{animation:agin .5s var(--e) both}
+@keyframes agin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Footer: Explore links in full capital letters */
+.flinks a{text-transform:uppercase;letter-spacing:.08em}
+
+/* Logo intro: the intro.html animation fills the whole screen, the SKIP button sits on top of it */
+#intro #introFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+#intro button{z-index:2}
+
+/* Member page breadcrumb: ARTIST > Profile > Member (links glow white on hover) */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:600 13px var(--b);letter-spacing:.16em;text-transform:uppercase}
+.crumb a{color:var(--si);padding:6px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.crumb a:focus-visible{color:#fff;border-bottom-color:#fff}
+@media (hover:hover){
+.crumb a:hover{color:#fff;border-bottom-color:#fff}}
+.crumb span{color:#ffffff55}
+.crumb .cur{color:#fff}
+/* All-members buttons at the bottom of the member page: wrap on small screens, same size, current one highlighted */
+.mpsw{flex-wrap:wrap;gap:12px;margin-top:clamp(40px,5vw,70px)}
+
+/* Breadcrumb on the big Profile hero: sits at the top-left, under the menu bar */
+.herocrumb{position:absolute;top:clamp(120px,14vw,150px);left:0;right:0;z-index:3}
+
+/* Desktop menu: small down-arrow after BL4ZE C0AT and SUHAN so visitors know there is a dropdown.
+   It takes the text colour (grey, white on hover, black when the pill turns white) and flips up while the menu is open. */
+@media(min-width:861px){
+ nav li.has>a.l{display:inline-flex;align-items:center;gap:9px}
+ nav li.has>a.l::after{content:"";display:block;flex:none;width:11px;height:11px;margin:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;
+  transform:none;transform-origin:center!important;transition:transform .35s var(--e)}
+ nav li.has:hover>a.l::after,nav li.has:has(:focus-visible)>a.l::after{transform:rotate(180deg)}
+}
+
+/* Touch screens (phones/tablets): make small links and tabs at least ~44px tall so they are easy to tap.
+   Only the invisible tap area grows; the look stays the same. */
+@media(pointer:coarse){
+ .flinks{gap:0}.flinks a{display:inline-block;padding:13px 0}
+ .crumb a{padding:13px 0}
+ .ptabs button{padding:14px 0 16px}
+ .alinks a{display:inline-block;padding:12px 0}
+}
+
+/* Black button on light sections (READ OUR STORY): on hover it turns into an outlined pill with black text, and lifts slightly */
+.btn.k{background:#000;color:#fff;border-color:#000;transition:background .3s,color .3s,transform .25s,box-shadow .3s}
+.btn.k:focus-visible{background:transparent;color:#000;transform:translateY(-2px);box-shadow:0 10px 24px #0000001f}
+@media (hover:hover){
+.btn.k:hover{background:transparent;color:#000;transform:translateY(-2px);box-shadow:0 10px 24px #0000001f}}
+.btn.k:active{transform:scale(.97)}
+
+/* Empty state for a Project category with no content yet ("Coming soon") */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(56px,8vw,110px) 24px;margin-top:10px;border:1px dashed #ffffff33;border-radius:22px;background:radial-gradient(circle at 50% 0,#ffffff12,#ffffff05 60%);color:#fff}
+.empty svg{width:34px;height:auto;margin-bottom:14px;opacity:.9;filter:drop-shadow(0 0 14px #fff6);animation:emptyfloat 2s ease-in-out infinite}
+.empty .eyebrow{margin:0;font:700 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--si)}
+.empty h3{font-size:clamp(2rem,5vw,3.6rem)}
+.empty p:last-child{margin:6px 0 0;max-width:34ch;color:var(--si);font-size:clamp(15px,1.4vw,17px);line-height:1.5}
+/* the star breathes every 2 seconds: floats up, grows a little and glows brighter */
+@keyframes emptyfloat{50%{transform:translateY(-9px) scale(1.18);filter:drop-shadow(0 0 22px #fffc)}}
+@media(prefers-reduced-motion:reduce){.empty svg{animation:none}}
+
+/* Very small phones (320-360px): keep the long page titles (e.g. PERFORMANCES) inside the screen */
+@media(max-width:360px){.big{font-size:2.15rem}.mid{font-size:1.8rem}}
+
+/* Member page photo: taller (4:5 portrait instead of 4:3) so it fills the page next to the info table. Change 4/5 to 3/4 for even taller. */
+.mppic{aspect-ratio:4/5}
+
+/* =====================================================================
+   LANGUAGE SWITCHER  (EN | ខ្មែរ)  — same glass pill look as the menu
+   ===================================================================== */
+:root{--kstack:"Manrope","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif}
+.lang{flex:none;margin-left:12px;position:relative;z-index:70}
+.lang button{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:42px;padding:10px 20px;background:#ffffff10;color:#fff;border:1px solid #ffffff2a;border-radius:999px;font:700 12px/1.3 var(--b);letter-spacing:.14em;cursor:pointer;transition:background .3s,border-color .3s,transform .2s}
+.lang button:active{transform:scale(.96)}
+@media(hover:hover){.lang button:hover{background:#ffffff24;border-color:#ffffff66}}
+.lang button[lang=km]{letter-spacing:.08em}
+@media(min-width:861px){nav{margin-left:auto}}
+@media(min-width:861px) and (max-width:1100px){nav a.l{padding:13px 16px;letter-spacing:.12em}}
+@media(max-width:860px){.lang{order:2;margin-left:auto;margin-right:10px}.burger{order:3}}
+@media(max-width:360px){.lang{margin-right:8px}.lang button{padding:8px 14px;min-width:48px;font-size:11px}}
+.trnote{display:block;margin-top:12px;font-size:14px;line-height:1.6;color:var(--si)}
+/* switching language redraws the page in place: don't replay the entrance animations */
+.relang .wd>span{animation:none!important;transform:none!important}
+.relang .rv{opacity:1!important;transform:none!important;transition:none!important}
+
+/* =====================================================================
+   KHMER TYPOGRAPHY  — everything below only applies when <html lang="km">
+   Font: Noto Sans Khmer after Manrope / Bricolage, so Latin names keep their current look and
+   Khmer letters use Noto Sans Khmer. Weights 400 / 500 / 600 / 700 only (800+ clogs stacked letters).
+   script.js adds class "kh" to every element that contains Khmer text.
+   Khmer has no capitals or italics, and letter-spacing breaks its stacked letters, so those are switched off.
+   ===================================================================== */
+html[lang=km]{
+ --b:"Manrope","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif;
+ --d:"Bricolage Grotesque","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",sans-serif}
+html[lang=km] body{font-size:18px;line-height:1.8}
+html[lang=km] .kh{letter-spacing:0!important;text-transform:none;font-style:normal;word-break:normal;overflow-wrap:break-word}
+/* a Latin name inside a Khmer heading keeps its English look */
+html[lang=km] .nm{text-transform:uppercase;letter-spacing:-.035em!important;font-weight:800}
+
+/* headings: about 85% of the English size, taller line-height, never above 700 */
+html[lang=km] h1.kh,html[lang=km] h2.kh,html[lang=km] h3.kh{font-weight:700;line-height:1.4;padding-block:.08em}
+html[lang=km] h3.kh{font-weight:600}
+html[lang=km] .big.kh{font-size:clamp(2.2rem,6.8vw,6.46rem)}
+html[lang=km] .mid.kh{font-size:clamp(1.7rem,4.1vw,3.6rem)}
+html[lang=km] .card h3.kh,html[lang=km] .vals h3.kh{font-size:1.45rem}
+html[lang=km] .mbody h3.kh{font-size:clamp(1.55rem,2.6vw,2.1rem)}
+html[lang=km] .empty h3.kh{font-size:clamp(1.7rem,4.2vw,3.05rem)}
+@media(max-width:360px){html[lang=km] .big.kh{font-size:1.85rem}html[lang=km] .mid.kh{font-size:1.55rem}}
+/* headline word-reveal animation: the mask must be taller than Khmer's marks above and below the line */
+html[lang=km] .wd{padding-block:.3em;margin-block:-.3em}
+html[lang=km] .wd>span{transform:translateY(135%)}
+@media(prefers-reduced-motion:reduce){html[lang=km] .wd>span{transform:none}}
+
+/* menu */
+/* Khmer menu words: 14px looked small next to the bold capital Latin names (BL4ZE C0AT). Measured with the real fonts, 16px / bold gives the Khmer letters the same visual weight and height as the Latin capitals. */
+html[lang=km] nav a.l.kh{font-size:16px;font-weight:700;line-height:1.5}
+html[lang=km] .dd a.kh{font-size:16px;font-weight:500;line-height:1.6}
+@media(max-width:860px){
+ html[lang=km] nav a.l.kh{font:700 36px/1.4 var(--d);padding:8px 0}
+ html[lang=km] nav li>a.l.kh{padding:16px 0}
+ html[lang=km] .dd a.kh{font-size:18px}}
+
+/* buttons, tabs, pills, small labels: 14px / 600 (English 12-13px / 700) */
+html[lang=km] :is(.btn,.tabs button,.ptabs button,.pill,.crumb,.crumb a,.alinks a,.mno,.mh,.eyebrow,footer h4,#intro button).kh{font-size:14px;font-weight:600;line-height:1.5}
+html[lang=km] .mh.kh{padding-bottom:14px}
+html[lang=km] .ptabs{padding-top:6px}
+@media(max-width:520px){html[lang=km] .btns .btn.g.kh{font-size:13px}}
+
+/* reading text */
+html[lang=km] .adesc{font-size:clamp(17px,1.4vw,19px);line-height:1.85}
+html[lang=km] .meta.kh,html[lang=km] label,html[lang=km] dt.kh,html[lang=km] .er,html[lang=km] .trnote{font-size:15px;line-height:1.7}
+html[lang=km] dd.kh{font-size:16px;line-height:1.7}
+html[lang=km] .empty p:last-child{font-size:clamp(16px,1.5vw,18px);line-height:1.7}
+html[lang=km] .wtag span{font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none}
+html[lang=km] .tag.kh{font-weight:600}
+
+/* footer */
+html[lang=km] footer{font-size:15px}
+html[lang=km] .flinks a.kh{font-size:16px;font-weight:400;line-height:1.7}
+html[lang=km] footer .tag.kh{font-size:18px;line-height:1.7;max-width:30ch}
+html[lang=km] .fbar{font-size:14px}
+html[lang=km] footer h4.kh{margin-bottom:22px}
+
+/* scrolling banner: outlined text shows overlap lines inside Khmer letters, so use solid grey instead */
+html[lang=km] .mq div{font-weight:700;line-height:1.5;letter-spacing:0;font-size:clamp(1.5rem,3.1vw,2.7rem)}
+html[lang=km] .mq span:nth-child(even){color:#8a8f98;-webkit-text-stroke:0}
+/* placeholder-photo label comes from CSS, so it is translated here (remove together with the placeholders once real photos are added) */
+html[lang=km] .ph::after{content:"រូបភាពជំនួស — សូមជំនួសដោយរូបថតផ្លូវការ";font-size:13px;line-height:1.5;left:14px;right:14px}
+/* room for the language switcher in the header: slightly tighter menu pills just above the mobile breakpoint, and a slightly smaller logo on very small phones */
+@media(min-width:861px) and (max-width:1000px){nav a.l{padding:13px 12px;letter-spacing:.1em}}
+@media(max-width:360px){header{padding-left:20px}.logo img{height:34px}}
+
+/* Mobile menu fix: phones/tablets have no real "hover", so a tapped item stayed highlighted (a grey box with the
+   text touching its edge). The grey box now shows only with a mouse; touch gets a brief tap flash instead. */
+@media(max-width:860px){
+ nav li.has>a.l,nav li.has:hover>a.l{background:none;border-color:transparent}
+ nav .dd a{background:none;color:#d8dae0}
+ @media (hover:hover){
+ nav .dd a:hover{background:none;color:#d8dae0}}
+ nav .dd a{border-radius:12px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+ nav .dd a:active{background:#ffffff14;color:#fff}
+}
+@media(max-width:860px) and (hover:hover){
+ nav .dd a:hover{background:#ffffff14;color:#fff}
+}
+
+/* ---- language switch animation (see setLang in script.js) ---- */
+.lang button .ll{display:block;will-change:transform,opacity}
+.lang button{overflow:hidden}
+/* 1) out: page, menu words and footer drift up and fade */
+#app,footer{transition:opacity .3s ease,transform .3s ease}
+nav a.l{transition:color .3s,border-color .3s,background .3s,opacity .3s ease,transform .3s ease}
+body.lf-out #app,body.lf-out footer{opacity:0;transform:translateY(-12px)}
+body.lf-out nav a.l{opacity:0;transform:translateY(-6px)}
+/* 3) in: blocks rise back one after another (delay comes from --i set in script.js) */
+@keyframes lfIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes lfInS{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.lf-in #app>*{animation:lfIn .7s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms + 40ms) backwards}
+body.lf-in nav>ul>li{animation:lfInS .5s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms) backwards}
+body.lf-in footer .fgrid>*,body.lf-in footer .fbar{animation:lfInS .6s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms + 120ms) backwards}
+/* thin light bar that sweeps across the top while the language changes */
+#langbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:95;pointer-events:none;background:linear-gradient(90deg,transparent,#fff 40%,#cfe3ff 60%,transparent);transform:translateX(-100%);animation:lfBar 1s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes lfBar{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#langbar{display:none}}
+
+/* ---- same place in both languages: menu bar ----
+   Each menu pill has one fixed height and a fixed minimum width (the width of the English word), with the label centred.
+   So ABOUT / BL4ZE C0AT / SUHAN / CONTACT US and their Khmer words sit in exactly the same spots when you switch. */
+@media(min-width:861px){
+ nav>ul>li>a.l{height:49px;padding-block:0;display:inline-flex;align-items:center;justify-content:center}
+ nav>ul>li:nth-child(1)>a.l{min-width:104px}nav>ul>li:nth-child(2)>a.l{min-width:167px}
+ nav>ul>li:nth-child(3)>a.l{min-width:126px}nav>ul>li:nth-child(4)>a.l{min-width:153px}
+}
+@media(min-width:861px) and (max-width:1100px){
+ nav>ul>li:nth-child(1)>a.l{min-width:86px}nav>ul>li:nth-child(2)>a.l{min-width:145px}
+ nav>ul>li:nth-child(3)>a.l{min-width:107px}nav>ul>li:nth-child(4)>a.l{min-width:132px}
+}
+@media(min-width:861px) and (max-width:1000px){
+ nav>ul>li:nth-child(1)>a.l{min-width:80px}nav>ul>li:nth-child(2)>a.l{min-width:135px}
+ nav>ul>li:nth-child(3)>a.l{min-width:98px}nav>ul>li:nth-child(4)>a.l{min-width:121px}
+}
+
+/* ---- same place in both languages: marquee strip, footer ---- */
+/* The scrolling strip keeps the same height in both languages (Khmer used a taller line and made the page jump down). */
+.mq div{line-height:clamp(1.7rem,3.6vw,3.1rem)}
+html[lang=km] .mq div{line-height:clamp(1.7rem,3.6vw,3.1rem)}
+/* Footer: the tagline may use the whole column in Khmer so it wraps like the English one, and BACK TO TOP keeps the same width. */
+html[lang=km] footer .tag.kh{max-width:none}
+#totop{min-width:181px;justify-content:center;text-align:center}
+
+/* Footer rows use the same fixed line heights as English, so every footer line sits at the same height in both languages. */
+html[lang=km] footer h4.kh{line-height:17px}
+html[lang=km] footer .flinks li,html[lang=km] footer .flinks a{line-height:24px}
+html[lang=km] footer p.tag.kh{line-height:25.5px}
+html[lang=km] footer .fbrand>p:not(.tag){line-height:22px}
+html[lang=km] footer .fnote{line-height:21px}
+html[lang=km] footer .fbar p{line-height:21px}
+/* Big Khmer headlines: a tighter (but still safe) line spacing so the 3-line home headline fills about the same space as the English one. */
+html[lang=km] h1.big.kh{line-height:1.22}
+
+/* ---- social row under each artist's name (YouTube · Facebook · Instagram · TikTok) ---- */
+.hsoc{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:30px}
+.hsoc a{position:relative;font:700 14px/1.4 var(--b);letter-spacing:.16em;text-transform:uppercase;color:#e6e8ec;padding:8px 0;transition:color .3s}
+.hsoc a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
+.hsoc a:focus-visible::after{transform:scaleX(1)}
+@media(hover:hover){.hsoc a:hover{color:#fff}.hsoc a:hover::after{transform:scaleX(1)}}
+@media(max-width:520px){.hsoc{gap:2px 20px;margin-top:24px}.hsoc a{font-size:12px;letter-spacing:.1em;padding:11px 0}}
+@media(pointer:coarse){.hsoc a{padding:12px 0}}
+
+/* ---- artist page: picture banner on top, text below it ---- */
+.abanner{display:block;min-height:0;height:clamp(560px,100svh,1100px);padding:0}
+.abanner .bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1}
+.abanner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,#0000,#000);pointer-events:none}
+.aintro{padding:clamp(28px,4vw,56px) 0 clamp(36px,5vw,72px);background:#000}
+.aintro .atag{margin-top:20px;font-size:19px;color:#fff;font-style:italic;font-weight:600}
+@media(max-width:520px){.aintro .atag{font-size:17px}}
+/* On phones the generic "nav" rule turns the menu into a full-screen sliding panel. The breadcrumb is also a <nav>,
+   so it was being thrown off-screen. It now stays a normal line of text. */
+nav.crumb{position:static;inset:auto;transform:none;background:none;padding:0;overflow:visible;transition:none;width:auto;height:auto;display:flex}
+
+/* ---- phone polish ---- */
+/* logo: bigger tap area (the picture itself does not change size) */
+header .logo{display:inline-flex;align-items:center;min-height:44px}
+/* Project tabs scroll sideways on small screens: a soft fade on the right edge shows there are more tabs */
+@media(max-width:700px){.ptabs{padding-right:34px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000)}}
+
+/* ===== MOBILE POLISH (v8) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* phones / tablets (no mouse): artist names on the home wall are always visible, because there is no hover */
+@media(hover:none){
+ .tile::after{content:attr(data-t);position:absolute;left:0;bottom:0;z-index:3;background:#fff;color:#000;font:800 12px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;max-width:100%;pointer-events:none}
+ html[lang=km] .tile::after{font-size:14px;letter-spacing:0;line-height:1.3}
+}
+@media(max-width:700px){
+ /* Project tabs: wrap onto 2 rows instead of hiding the last one off-screen */
+ .ptabs{flex-wrap:wrap;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none;column-gap:22px}
+ .ptabs button{padding:14px 0 14px;font-size:13px}
+ /* readable names on member tiles */
+ .lab{font-size:12px;padding:6px 8px}
+ /* email / Facebook links under the contact form: finger-sized */
+ #app p.meta a{display:inline-block;padding:11px 0;font-size:15px;color:#fff}
+}
+
+/* ===== NAV BAR: EN/KH is an always-visible pill button, same height/text style as menu items (v10) ===== */
+@media(min-width:861px){
+ .lang{margin-left:8px}
+ .lang button{min-width:0;min-height:0;padding:13px 24px;font:700 13px/1.6 var(--b);letter-spacing:.16em;color:#fff;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;transition:color .3s,border-color .3s,background .3s,transform .2s}
+ .lang button[lang=km]{letter-spacing:.16em}
+}
+@media(min-width:861px) and (hover:hover){.lang button:hover{color:#fff;border-color:#ffffff77;background:#ffffff26}}
+@media(min-width:861px) and (max-width:1100px){.lang button{padding:13px 16px;letter-spacing:.12em}.lang button[lang=km]{letter-spacing:.12em}}
+@media(min-width:861px) and (max-width:1000px){.lang button{padding:13px 12px;letter-spacing:.1em}.lang button[lang=km]{letter-spacing:.1em}}
