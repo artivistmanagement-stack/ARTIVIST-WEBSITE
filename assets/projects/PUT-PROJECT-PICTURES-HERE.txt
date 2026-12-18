@@ -1,0 +1,2 @@
+Put project pictures here, e.g. one-shot-poster.jpg and one-shot-group.jpg (poster 4:5, group photo 16:9).
+Then point to them in script.js, in the project item: poster:"assets/projects/one-shot-poster.jpg", group:"assets/projects/one-shot-group.jpg"

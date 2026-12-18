@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://www.googleapis.com https://returnyoutubedislikeapi.com https://yewtu.be https://inv.nadeko.net https://invidious.nerdvpn.net https://invidious.privacyredirect.com; object-src 'none'; base-uri 'none'; form-action 'self' https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARTIVIST — Independent Artist Management</title>
 <meta name="description" id="metaDesc" content="ARTIVIST is an independent artist management team. Different artists. Different stories. One home.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><script src="i18n.js"></script></head>
 <body class="body">
 <div class="grain" aria-hidden="true"></div>
@@ -14,20 +14,21 @@
 <div id="intro" role="dialog" aria-label="ARTIVIST intro" data-i18n-aria="intro.aria">
 <!-- The logo intro (animation + sound) lives in its own file, intro.html, and is shown here full-screen. -->
 <iframe id="introFrame" src="intro.html?rec" title="ARTIVIST logo intro" data-i18n-title="intro.title" allow="autoplay"></iframe>
-<button id="skip" data-i18n="skip">SKIP</button></div>
+</div>
 
 <header><a class="logo" href="#/" aria-label="ARTIVIST home" data-i18n-aria="home.aria"><img alt="ARTIVIST" src="assets/logo.png"></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="nav.menu"><span></span><span></span><span></span></button>
 <nav id="nav" aria-label="Main" data-i18n-aria="nav.main"><ul>
-<li><a class="l" href="#/about" data-i18n="nav.about">ABOUT</a></li><li class="has"><a class="l" href="#/artists/bl4ze-c0at">BL4ZE C0AT</a><div class="dd" data-id="bl4ze-c0at"></div></li><li class="has"><a class="l" href="#/artists/suhan">SUHAN</a><div class="dd" data-id="suhan"></div></li><li><a class="l" href="#/contact" data-i18n="nav.contact">CONTACT US</a></li></ul></nav>
+<li><a class="l" href="#/about" data-i18n="nav.about">ABOUT</a></li><li class="has"><a class="l" href="#/artists/bl4ze-c0at">BL4ZE C0AT</a><div class="dd" data-id="bl4ze-c0at"></div></li><li class="has"><a class="l" href="#/artists/inhyeol">INHYEOL</a><div class="dd" data-id="inhyeol"></div></li><li><a class="l" href="#/contact" data-i18n="nav.contact">CONTACT US</a></li></ul></nav>
 <div class="lang"><button type="button" id="langBtn"></button></div></header>
 
 <main id="app"></main>
 <footer><div class="w"><div class="fgrid">
-<div class="fbrand"><a class="logo" href="#/" aria-label="ARTIVIST home" data-i18n-aria="home.aria"><img alt="ARTIVIST" src="assets/logo.png"></a><p class="tag" data-i18n="footer.tag">Different artists. Different stories. One home.</p><p data-i18n="footer.sub">Independent Artist Management</p><div class="soc"><a href="https://www.facebook.com/share/19doLeDaVT/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="ARTIVIST on Facebook" data-i18n-aria="soc.fb"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div></div>
-<div class="fnav" role="group" aria-label="Footer links" data-i18n-aria="footer.links"><h4 data-i18n="footer.explore">Explore</h4><ul class="flinks"><li><a href="#/about" data-i18n="footer.about">About</a></li><li><a href="#/artists/bl4ze-c0at">BL4ZE C0AT</a></li><li><a href="#/artists/suhan">Suhan</a></li><li><a href="#/contact" data-i18n="footer.contact">Contact Us</a></li></ul></div>
+<div class="fbrand"><a class="logo" href="#/" aria-label="ARTIVIST home" data-i18n-aria="home.aria"><img alt="ARTIVIST" src="assets/logo.png"></a><p class="tag" data-i18n="footer.tag">Different artists. Different stories. One home.</p><p data-i18n="footer.sub">Independent Artist Management</p><div class="soc"><a href="https://www.facebook.com/share/19doLeDaVT/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="ARTIVIST on Facebook" data-i18n-aria="soc.fb"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a href="mailto:artivist.management@gmail.com?subject=Hello%20ARTIVIST" aria-label="Email ARTIVIST" data-i18n-aria="soc.mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2 7.4 5.6L19.4 7H4.6zM4 17h16V9.3l-8 6.1-8-6.1V17z"/></svg></a></div></div>
+<div class="fnav" role="group" aria-label="Footer links" data-i18n-aria="footer.links"><h4 data-i18n="footer.explore">Explore</h4><ul class="flinks"><li><a href="#/about" data-i18n="footer.about">About</a></li><li><a href="#/artists/bl4ze-c0at">BL4ZE C0AT</a></li><li><a href="#/artists/inhyeol">INHYEOL</a></li><li><a href="#/contact" data-i18n="footer.contact">Contact Us</a></li></ul></div>
 <div class="ffol"><h4 data-i18n="footer.follow">Follow</h4><ul class="flinks"><li><a href="https://www.facebook.com/share/19doLeDaVT/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li><li><a href="mailto:artivist.management@gmail.com">Email</a></li></ul></div>
-<div class="flatest"><h4 data-i18n="footer.latest">Latest drop</h4><p class="fld-t">[Latest release title]</p><p class="fld-d">[Artist · short description]</p><a class="btn" href="#" data-ph data-i18n="footer.watch">WATCH NOW</a></div>
+<div class="flatest"><h4 data-i18n="footer.latest">Latest drop</h4><a class="fld-v" id="dropVideo" href="#" target="_blank" rel="noopener noreferrer" aria-label="WATCH NOW" data-i18n-aria="footer.watch" hidden></a><!-- LATEST DROP: do not edit here. Change the title / description / video link in script.js (search for LATEST_DROP). -->
+<p class="fld-t"></p><p class="fld-d"></p><a class="btn" id="watchBtn" href="#" data-ph data-i18n="footer.watch">WATCH NOW</a></div>
 </div>
 <div class="fbar"><p data-i18n="footer.copy">Copyright &copy; 2026 ARTIVIST. All rights reserved.</p><button type="button" id="totop" class="btn g"><span data-i18n="footer.top">BACK TO TOP</span> <span aria-hidden="true">&uarr;</span></button></div></div></footer>
 

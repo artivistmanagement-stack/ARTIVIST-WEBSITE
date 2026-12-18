@@ -1,0 +1,62 @@
+ARTIVIST site - what changed in v60 (compared with v56 you first sent me)
+=========================================================================
+
+HOME PAGE - artist wall
+ * BL4ZE C0AT tile now has the group photo (assets/bl4ze-group.jpg, a 3:2 crop of bl4ze-banner-new.jpg).
+ * Each artist name glows in white light, half behind the top of its photo, and is centred on the photo by its visible letters.
+ * Desktop: the name tag follows the mouse; the photo you point at grows and stays in colour; the other photo + name fade to dark grey.
+ * Phones / touch tablets / narrow windows (700px or less): the artists stack and appear one by one as you scroll.
+ * Style is in style.css (end of file, "v60 ARTIST WALL"). Name size = --fs, name height = top:calc(var(--fs)*-.7).
+
+LATEST DROP (footer card)
+ * Follows the channel by itself: newest upload's title, "BL4ZE C0AT 🐾 · date", real YouTube thumbnail, Watch Now link. Re-checks every 5 minutes.
+ * Settings at the top of script.js in LATEST_DROP (auto, handle, channelId, thumb).
+ * Backup order: YouTube -> newest dated video in your lists -> typed values.
+
+VIDEO REACTION and VLOGS (BL4ZE C0AT)
+ * Cards show thumbnail, title and "BL4ZE C0AT 🐾 · date".
+ * New uploads whose title contains "react" / "vlog" are added by themselves, newest first (AUTO_SECTIONS in script.js).
+
+SAMPLE CONTENT FOR REVIEW
+ * SHOW_SAMPLES = true (script.js): grey [Title] / [Add official link] cards fill every empty menu so the layout can be reviewed.
+ * Sample project cards are clickable: they open a sample project page. They show the white VIEW PROJECT pill on hover.
+ * Before the real launch set SHOW_SAMPLES = false: empty sections then show "Coming soon / Nothing here yet".
+
+STILL TO ADD BY YOU (the site shows grey placeholders until these exist)
+ * assets/projects/ : poster / group photo / guest pictures for each project
+ * assets/inhyeol-avatar.jpg
+ * assets/latest-drop.mp4 (optional 7-second clip)
+ * Recommended: a YouTube key (YT_KEY, see YOUTUBE-LIVE-SETUP.txt) so live updates never depend on free mirror sites.
+
+v61 - VIDEO REACTION (and Vlogs, when it has 2+ videos): LATEST - POPULAR - OLDEST pills
+ * Latest = newest first (default), Oldest = oldest first, Popular = most views first.
+ * Views and dates come live from YouTube (works on your real website; a YT_KEY makes it the most reliable).
+   When YouTube numbers are not available Popular keeps the Latest order (you can also type views:'1.2K' on a video in script.js).
+ * New uploads added automatically from the channel are sorted into the selected pill too.
+ * Style: style.css end of file ("v61"). Words (English + Khmer): i18n.js keys vs.latest / vs.popular / vs.oldest.
+
+v62 - POPULAR now gets live views from a fast free service
+ * script.js: new rydOne() asks https://returnyoutubedislikeapi.com for each video's current view count (no key, no account). The old mirror sites are only a backup.
+ * index.html + _headers: that one address was added to connect-src (the security rule that lists which sites the page may talk to).
+ * Counts refresh every 2 minutes while the page is open, and Popular re-sorts by itself. A YT_KEY still takes priority if you add one.
+
+v62b - the cards now show the live view count ("1.2K views") so you can compare it with YouTube; Latest / Popular / Oldest pills now also show on Vlogs (even with 1 video).
+
+v63 - KHMER MODE FONT: Google Sans for Latin letters / numbers (weights 400-700), Nokora for Khmer letters (real bold + semibold).
+ * index.html loads Google Sans; style.css html[lang=km] --b (and --kstack) start with "Google Sans".
+ * Google Sans has no Khmer glyphs, so Khmer text is drawn by Nokora. The plain "Khmer" font has only ONE weight (400), so bold would be faked and look rough; that is why Nokora is used instead.
+
+v64 - KHMER LETTERS now use NOTO SANS KHMER (variable, weights 100-900) instead of Nokora. Latin letters / numbers in Khmer mode still use Google Sans.
+ * index.html: Nokora link replaced by Noto Sans Khmer. style.css: every "Nokora" in the Khmer font stacks replaced by "Noto Sans Khmer".
+ * Real bold / semibold / medium are available (400, 500, 600, 700 are what the page uses).
+
+v65 - Noto Sans Khmer is now built into the site (assets/fonts/NotoSansKhmer-Variable.woff2, 59 KB, OFL license) instead of loaded from Google, so Khmer always shows in it (no more Windows fallback font).
+ * style.css end: @font-face. index.html + _headers: font-src now allows 'self'. Google Sans still loads from Google Fonts (Latin letters / numbers).
+
+v66 - KHMER FONT = NOKORA everywhere (titles, subtitles, captions, buttons, menus, body, footer, forms). Latin letters / numbers in Khmer mode stay Google Sans.
+ * Nokora is a file inside the site now (assets/fonts/Nokora-Variable.woff2, 30 KB variable file, all weights 100-900), replacing the Noto Sans Khmer file. The Google Fonts link no longer loads any Khmer font.
+
+v67 - Nokora moved to the FIRST place in all Khmer font lists (--b, --d, --kstack). Before, Google Sans was first and could draw Khmer letters itself on the live site. Now Khmer letters are always Nokora; Latin letters / numbers still use Google Sans (body) and Bricolage (headings).
+
+v68 - RESPONSIVE CHECK (every page, English + Khmer, phones / foldables / Surface Duo sizes / iPads / laptop / desktop): no sideways scrolling anywhere; menu, language switch, sort pills, tabs, project pages, photo viewer, member pages, contact form and back-to-top all work by touch.
+ * Fixed: Contact-page email / Facebook links are now finger-sized on touch screens; photo name tags are never smaller than 12px.

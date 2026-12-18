@@ -1,0 +1,31 @@
+ARTIVIST website - security notes
+
+WHAT THIS SITE IS
+A static site (HTML/CSS/JS only). It has no server code, no database, no login and no
+stored visitor data, so most classic attacks (SQL injection, stolen accounts, server takeover)
+do not apply to the files themselves. The real risks are: your hosting account, your domain,
+your Gmail and your Facebook page.
+
+DO THESE (they matter more than any code):
+1. Turn on 2-step verification for: the Gmail (artivist.management@gmail.com), the Facebook
+   page admin accounts, your hosting account and your domain registrar. Use an authenticator
+   app or passkey, not SMS if possible.
+2. Use a different, long password for each account (a password manager helps).
+3. Give page/admin roles only to people who need them; remove people who leave.
+4. Host over HTTPS only (Netlify, Cloudflare Pages, GitHub Pages and Vercel all do this free).
+5. Upload _headers with the site (Netlify / Cloudflare Pages). On another host, copy the same
+   headers into its settings. X-Frame-Options / frame-ancestors stop other sites from
+   embedding yours to trick visitors (clickjacking) - this cannot be done from inside HTML.
+6. Keep a backup copy of the site files (this zip).
+
+WHEN YOU EDIT THE SITE
+- Links: only https:// links are accepted for videos / social links. Anything else is ignored.
+- Images: only files inside the assets/ folder are accepted.
+- Do not paste code from people you do not trust into script.js, and do not add <script> tags
+  that load other websites' code. If you ever must, tell the developer so the policy can be updated.
+- The contact form posts to FormSubmit.co (see FORM_ACTION in script.js) and uses their reCAPTCHA. If you switch
+  to another form service, change FORM_ACTION and its address in form-action (index.html and _headers).
+
+Note (v33): img-src now also allows https://i.ytimg.com, only so YouTube video thumbnails can show on the Project cards. Nothing else was loosened.
+
+Note (v49): connect-src now also allows https://www.googleapis.com, only so the optional live YouTube numbers (views, length, upload time) can be loaded when you add a YouTube API key (see YOUTUBE-LIVE-SETUP.txt). With no key, nothing is requested. Restrict the key to your website address in Google Cloud so nobody else can use it.

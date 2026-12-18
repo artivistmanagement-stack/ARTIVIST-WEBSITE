@@ -27,7 +27,7 @@ li:hover>.dd,li:has(:focus-visible)>.dd{opacity:1;visibility:visible;transform:n
 .dd a{display:block;padding:14px 20px;border-radius:12px;color:#d8dae0;font-size:16px;transition:background .3s,color .3s}@media (hover:hover){.dd a:hover{background:#ffffff14;color:#fff}}
 .dd b{font:800 24px/1.1 var(--d);text-transform:uppercase;display:block;margin-bottom:4px}.dd small{color:var(--si);font-size:13px}
 .burger{display:none;width:46px;height:46px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff30;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--e),opacity .3s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:860px){.burger{display:flex}nav{position:fixed;inset:0;background:#000;padding:90px 28px 40px;transform:translateY(-100%);transition:transform .6s var(--e);overflow:auto}nav.open{transform:none}nav ul{flex-direction:column;align-items:flex-start;gap:6px}nav a.l{font:800 38px/1.1 var(--d);letter-spacing:-.02em;text-transform:uppercase;padding:6px 0;border:0;border-radius:0;background:none;color:#fff}nav a.l.on{border:0;background:none;color:var(--si)}@media (hover:hover){nav a.l:hover{border:0;background:none;color:var(--si)}}nav li.has:hover>a.l,nav li.has:focus-within>a.l{background:none;color:#fff;border:0}.dd{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none;padding:0 0 10px 14px;min-width:0}.dd a{padding:6px 0}.dd::before{display:none}.dd a{padding:8px 0;font-size:20px;color:#b8bcc4;border-radius:0}.dd small{display:none}.burger{position:relative;z-index:70}header{z-index:65}}
+@media(max-width:720px){.burger{display:flex}nav{position:fixed;inset:0;background:#000;padding:90px 28px 40px;transform:translateY(-100%);transition:transform .6s var(--e);overflow:auto}nav.open{transform:none}nav ul{flex-direction:column;align-items:flex-start;gap:6px}nav a.l{font:800 38px/1.1 var(--d);letter-spacing:-.02em;text-transform:uppercase;padding:6px 0;border:0;border-radius:0;background:none;color:#fff}nav a.l.on{border:0;background:none;color:var(--si)}@media (hover:hover){nav a.l:hover{border:0;background:none;color:var(--si)}}nav li.has:hover>a.l,nav li.has:focus-within>a.l{background:none;color:#fff;border:0}.dd{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none;padding:0 0 10px 14px;min-width:0}.dd a{padding:6px 0}.dd::before{display:none}.dd a{padding:8px 0;font-size:20px;color:#b8bcc4;border-radius:0}.dd small{display:none}.burger{position:relative;z-index:70}header{z-index:65}}
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
 #intro.out{opacity:0;visibility:hidden}
@@ -94,8 +94,8 @@ footer{margin:10px;border:1px solid #ffffff1f;border-radius:24px;background:#fff
 footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}@media (hover:hover){footer a:hover{color:#fff}}
 .tag{font-style:italic;font-weight:600;color:#fff}.ph{border-radius:16px}.act .ph{border-radius:22px}.act{border-radius:22px}.act>div{padding:22px 26px;background:#ffffff14;backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid #ffffff2a;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff33;width:min(100%,520px)}.act.group>div{width:100%}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.chips i{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:10px;font-style:normal;font-size:12px;color:#c9ccd2;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px}.ok{border-radius:20px;background:#ffffff0f;backdrop-filter:blur(16px)}.mq{backdrop-filter:blur(10px)}.join{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:clamp(28px,4vw,56px);border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(135deg,#ffffff18,#ffffff08);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff33}.join h2{margin-bottom:14px}.join p{margin:0;color:var(--si);max-width:46ch}.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--si)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--si)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.wd>span{transform:none}.rv{opacity:1;transform:none}.mq div{animation:none!important}}
-/* mobile menu: top-level only, tap BL4ZE C0AT / SUHAN to drop down their links */
-@media(max-width:860px){
+/* mobile menu: top-level only, tap BL4ZE C0AT / INHYEOL to drop down their links */
+@media(max-width:720px){
 nav ul{width:100%;align-items:stretch;gap:0}
 nav li{width:100%;border-bottom:1px solid #ffffff1c}
 nav li:last-child{border-bottom:0}
@@ -154,8 +154,8 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 .wtag span{font-weight:600}
 .wall.tg .wtag{opacity:1}
 @media(hover:hover){
- .wall[data-h] .wt.hv .tile{transform:scale(1.22)}
- .wall[data-h] .wt:not(.hv) .tile{transform:translateX(var(--sx,0)) scale(.95)}
+ .wall[data-h] .wt.hv .tile{transform:scale(1.08)}
+ .wall[data-h] .wt:not(.hv) .tile{transform:translateX(var(--sx,0)) scale(.97)}
 }
 @media(max-width:700px){.wall{gap:3%;padding:36px 0}.wt{width:calc(var(--w)*1.42);margin-top:0}.wtag{display:none}.tile .ph::after{font-size:10px;line-height:1.3;left:8px;right:8px;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
@@ -170,10 +170,12 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 .mbody{padding:clamp(22px,2.6vw,34px)}
 .mno{font:600 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--si);margin:0 0 10px}
 .mbody h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.05;margin:0 0 22px}
-.mh{font:700 12px var(--b);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid #ffffff2a}
+/* "PERSONAL BACKGROUND" heading. max-width:none + width:100% fixes the short line: the global rule p{max-width:60ch} (line 9) was cutting this line shorter than the rows below it. */
+.mh{font:700 12px var(--b);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid #ffffff2a;max-width:none;width:100%}
 .mbody dl{margin:0}
 .mbody dl>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 18px;padding:13px 0;border-bottom:1px solid #ffffff14}
-.mbody dl>div:last-child{border-bottom:0}
+/* every row, including the last one, has the same line, so all lines are the same width (W) */
+.mbody dl>div:last-child{border-bottom:1px solid #ffffff14}
 .mbody dt{font-size:13px;color:var(--si);letter-spacing:.04em}
 .mbody dd{margin:0;font-size:15px;color:#fff;line-height:1.5}
 @media(max-width:520px){.mbody dl>div{grid-template-columns:1fr;gap:2px}}
@@ -237,12 +239,33 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 /* artist Project page: category menu (stroke on the bottom only) */
 .ptabs{display:flex;gap:clamp(20px,3.2vw,44px);margin-top:clamp(30px,4vw,48px);border-bottom:1px solid #ffffff2b;overflow-x:auto;scrollbar-width:none}
 .ptabs::-webkit-scrollbar{display:none}
-.ptabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:0 0 16px;color:var(--si);font:600 13px var(--b);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+/* ---- Project tabs (v32): ALL / Group Project / Collaboration / Relay Dance ----
+   ONE white bar (.ptabs::after) glides from the old tab to the new tab when you click. Its position and width come from script.js
+   through the CSS variables --ix (left), --iw (width), --iy (top), --ih (height). Hover shows a faint ghost line under the tab (fades in, no jump).
+   Pressing a tab shrinks it a little (:active) so touch screens react at once. */
+.ptabs{position:relative;padding-bottom:1px;--ix:0px;--iw:0px;--iy:0px;--ih:0px}
+.ptabs button{position:relative;z-index:1;flex:none;background:none;border:0;border-radius:0;margin-bottom:-1px;padding:0 0 16px;color:var(--si);font:600 13px var(--b);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-user-select:none;user-select:none;transition:color .35s var(--e),transform .2s var(--e)}
+/* ghost line under the hovered tab */
+.ptabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#fff;opacity:0;transition:opacity .35s var(--e)}
 @media (hover:hover){
-.ptabs button:hover{color:#fff;border-bottom-color:#ffffff59}}
-.ptabs button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
-.agrid{margin-top:clamp(30px,4vw,48px)}
-.agrid.in{animation:agin .5s var(--e) both}
+.ptabs button:hover{color:#fff}
+.ptabs button:hover::after{opacity:.35}}
+.ptabs button[aria-pressed=true]{color:#fff}
+.ptabs button[aria-pressed=true]::after{opacity:0}
+/* the gliding bar. It only animates after the first placement (class .ready), so it does not slide in from the left when the page opens. */
+.ptabs::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--iw);border-radius:2px;background:#fff;transform:translateX(var(--ix));pointer-events:none}
+.ptabs.ready::after{transition:transform .6s var(--e),width .6s var(--e)}
+.ptabs button:active{transform:scale(.95);color:#fff}
+.ptabs button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:4px}
+.agrid{margin-top:clamp(30px,4vw,48px);transition:min-height .45s var(--e)}
+/* choosing a tab: the old cards fade out and drop slightly (.out), then the new cards fade up one after another (.in) */
+.agrid.out>*{animation:none;opacity:0;transform:translateY(8px);transition:opacity .17s ease,transform .17s ease}
+.agrid.in>*{animation:agin .6s var(--e) both}
+.agrid.in>*:nth-child(2){animation-delay:.06s}
+.agrid.in>*:nth-child(3){animation-delay:.12s}
+.agrid.in>*:nth-child(4){animation-delay:.18s}
+.agrid.in>*:nth-child(n+5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.ptabs button,.ptabs button::after,.ptabs.ready::after,.agrid,.agrid.out>*{transition:none}.agrid.in>*{animation:none}}
 @keyframes agin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* Footer: Explore links in full capital letters */
@@ -266,9 +289,9 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 /* Breadcrumb on the big Profile hero: sits at the top-left, under the menu bar */
 .herocrumb{position:absolute;top:clamp(120px,14vw,150px);left:0;right:0;z-index:3}
 
-/* Desktop menu: small down-arrow after BL4ZE C0AT and SUHAN so visitors know there is a dropdown.
+/* Desktop menu: small down-arrow after BL4ZE C0AT and INHYEOL so visitors know there is a dropdown.
    It takes the text colour (grey, white on hover, black when the pill turns white) and flips up while the menu is open. */
-@media(min-width:861px){
+@media(min-width:721px){
  nav li.has>a.l{display:inline-flex;align-items:center;gap:9px}
  nav li.has>a.l::after{content:"";display:block;flex:none;width:11px;height:11px;margin:0;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -312,15 +335,15 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 /* =====================================================================
    LANGUAGE SWITCHER  (EN | ខ្មែរ)  — same glass pill look as the menu
    ===================================================================== */
-:root{--kstack:"Manrope","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif}
+:root{--kstack:"Nokora","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif}
 .lang{flex:none;margin-left:12px;position:relative;z-index:70}
 .lang button{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:42px;padding:10px 20px;background:#ffffff10;color:#fff;border:1px solid #ffffff2a;border-radius:999px;font:700 12px/1.3 var(--b);letter-spacing:.14em;cursor:pointer;transition:background .3s,border-color .3s,transform .2s}
 .lang button:active{transform:scale(.96)}
 @media(hover:hover){.lang button:hover{background:#ffffff24;border-color:#ffffff66}}
 .lang button[lang=km]{letter-spacing:.08em}
-@media(min-width:861px){nav{margin-left:auto}}
-@media(min-width:861px) and (max-width:1100px){nav a.l{padding:13px 16px;letter-spacing:.12em}}
-@media(max-width:860px){.lang{order:2;margin-left:auto;margin-right:10px}.burger{order:3}}
+@media(min-width:721px){nav{margin-left:auto}}
+@media(min-width:721px) and (max-width:1100px){nav a.l{padding:13px 16px;letter-spacing:.12em}}
+@media(max-width:720px){.lang{order:2;margin-left:auto;margin-right:10px}.burger{order:3}}
 @media(max-width:360px){.lang{margin-right:8px}.lang button{padding:8px 14px;min-width:48px;font-size:11px}}
 .trnote{display:block;margin-top:12px;font-size:14px;line-height:1.6;color:var(--si)}
 /* switching language redraws the page in place: don't replay the entrance animations */
@@ -329,14 +352,19 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 
 /* =====================================================================
    KHMER TYPOGRAPHY  — everything below only applies when <html lang="km">
-   Font: Noto Sans Khmer after Manrope / Bricolage, so Latin names keep their current look and
-   Khmer letters use Noto Sans Khmer. Weights 400 / 500 / 600 / 700 only (800+ clogs stacked letters).
+   Font: Nokora (built into the site as a file, variable, weights 100-900, no italic style exists) after Manrope / Bricolage, so Latin names keep their current look and
+   Khmer letters use Nokora. The font file (assets/fonts/Nokora-Variable.woff2, see the v66 @font-face at the end of this file) has every weight (100..900); the page uses 400-700 for Khmer by default, change any font-weight below to use the others.
    script.js adds class "kh" to every element that contains Khmer text.
    Khmer has no capitals or italics, and letter-spacing breaks its stacked letters, so those are switched off.
    ===================================================================== */
 html[lang=km]{
- --b:"Manrope","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif;
- --d:"Bricolage Grotesque","Noto Sans Khmer","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",sans-serif}
+ /* v67: NOKORA IS NOW FIRST in the list, so Khmer letters can never be drawn by Google Sans (the live Google Sans file can contain Khmer letters; whichever font is first in the list wins).
+    Nokora only covers Khmer letters, so Latin letters and numbers still use Google Sans (body) or Bricolage (headings).
+    (older note) v63 KHMER MODE BODY FONT: Latin letters and numbers use GOOGLE SANS (400 regular, 500 medium, 600 semibold, 700 bold).
+    Google Sans has no Khmer letters, so Khmer letters automatically use NOKORA (next in the list; it has every weight 100-900, so bold and semibold are real, not faked).
+    Manrope is only the backup if Google Sans cannot load. Headings (--d) keep Bricolage for Latin brand names. */
+ --b:"Nokora","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif;
+ --d:"Nokora","Bricolage Grotesque","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",sans-serif}
 html[lang=km] body{font-size:18px;line-height:1.8}
 html[lang=km] .kh{letter-spacing:0!important;text-transform:none;font-style:normal;word-break:normal;overflow-wrap:break-word}
 /* a Latin name inside a Khmer heading keeps its English look */
@@ -360,7 +388,7 @@ html[lang=km] .wd>span{transform:translateY(135%)}
 /* Khmer menu words: 14px looked small next to the bold capital Latin names (BL4ZE C0AT). Measured with the real fonts, 16px / bold gives the Khmer letters the same visual weight and height as the Latin capitals. */
 html[lang=km] nav a.l.kh{font-size:16px;font-weight:700;line-height:1.5}
 html[lang=km] .dd a.kh{font-size:16px;font-weight:500;line-height:1.6}
-@media(max-width:860px){
+@media(max-width:720px){
  html[lang=km] nav a.l.kh{font:700 36px/1.4 var(--d);padding:8px 0}
  html[lang=km] nav li>a.l.kh{padding:16px 0}
  html[lang=km] .dd a.kh{font-size:18px}}
@@ -392,12 +420,12 @@ html[lang=km] .mq span:nth-child(even){color:#8a8f98;-webkit-text-stroke:0}
 /* placeholder-photo label comes from CSS, so it is translated here (remove together with the placeholders once real photos are added) */
 html[lang=km] .ph::after{content:"រូបភាពជំនួស — សូមជំនួសដោយរូបថតផ្លូវការ";font-size:13px;line-height:1.5;left:14px;right:14px}
 /* room for the language switcher in the header: slightly tighter menu pills just above the mobile breakpoint, and a slightly smaller logo on very small phones */
-@media(min-width:861px) and (max-width:1000px){nav a.l{padding:13px 12px;letter-spacing:.1em}}
+@media(min-width:721px) and (max-width:1000px){nav a.l{padding:13px 12px;letter-spacing:.1em}}
 @media(max-width:360px){header{padding-left:20px}.logo img{height:34px}}
 
 /* Mobile menu fix: phones/tablets have no real "hover", so a tapped item stayed highlighted (a grey box with the
    text touching its edge). The grey box now shows only with a mouse; touch gets a brief tap flash instead. */
-@media(max-width:860px){
+@media(max-width:720px){
  nav li.has>a.l,nav li.has:hover>a.l{background:none;border-color:transparent}
  nav .dd a{background:none;color:#d8dae0}
  @media (hover:hover){
@@ -405,7 +433,7 @@ html[lang=km] .ph::after{content:"រូបភាពជំនួស — សូ�
  nav .dd a{border-radius:12px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
  nav .dd a:active{background:#ffffff14;color:#fff}
 }
-@media(max-width:860px) and (hover:hover){
+@media(max-width:720px) and (hover:hover){
  nav .dd a:hover{background:#ffffff14;color:#fff}
 }
 
@@ -430,17 +458,17 @@ body.lf-in footer .fgrid>*,body.lf-in footer .fbar{animation:lfInS .6s cubic-bez
 
 /* ---- same place in both languages: menu bar ----
    Each menu pill has one fixed height and a fixed minimum width (the width of the English word), with the label centred.
-   So ABOUT / BL4ZE C0AT / SUHAN / CONTACT US and their Khmer words sit in exactly the same spots when you switch. */
-@media(min-width:861px){
+   So ABOUT / BL4ZE C0AT / INHYEOL / CONTACT US and their Khmer words sit in exactly the same spots when you switch. */
+@media(min-width:721px){
  nav>ul>li>a.l{height:49px;padding-block:0;display:inline-flex;align-items:center;justify-content:center}
  nav>ul>li:nth-child(1)>a.l{min-width:104px}nav>ul>li:nth-child(2)>a.l{min-width:167px}
  nav>ul>li:nth-child(3)>a.l{min-width:126px}nav>ul>li:nth-child(4)>a.l{min-width:153px}
 }
-@media(min-width:861px) and (max-width:1100px){
+@media(min-width:721px) and (max-width:1100px){
  nav>ul>li:nth-child(1)>a.l{min-width:86px}nav>ul>li:nth-child(2)>a.l{min-width:145px}
  nav>ul>li:nth-child(3)>a.l{min-width:107px}nav>ul>li:nth-child(4)>a.l{min-width:132px}
 }
-@media(min-width:861px) and (max-width:1000px){
+@media(min-width:721px) and (max-width:1000px){
  nav>ul>li:nth-child(1)>a.l{min-width:80px}nav>ul>li:nth-child(2)>a.l{min-width:135px}
  nav>ul>li:nth-child(3)>a.l{min-width:98px}nav>ul>li:nth-child(4)>a.l{min-width:121px}
 }
@@ -508,11 +536,495 @@ a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent;touch-act
 }
 
 /* ===== NAV BAR: EN/KH is an always-visible pill button, same height/text style as menu items (v10) ===== */
-@media(min-width:861px){
+@media(min-width:721px){
  .lang{margin-left:8px}
  .lang button{min-width:0;min-height:0;padding:13px 24px;font:700 13px/1.6 var(--b);letter-spacing:.16em;color:#fff;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;transition:color .3s,border-color .3s,background .3s,transform .2s}
  .lang button[lang=km]{letter-spacing:.16em}
 }
-@media(min-width:861px) and (hover:hover){.lang button:hover{color:#fff;border-color:#ffffff77;background:#ffffff26}}
-@media(min-width:861px) and (max-width:1100px){.lang button{padding:13px 16px;letter-spacing:.12em}.lang button[lang=km]{letter-spacing:.12em}}
-@media(min-width:861px) and (max-width:1000px){.lang button{padding:13px 12px;letter-spacing:.1em}.lang button[lang=km]{letter-spacing:.1em}}
+@media(min-width:721px) and (hover:hover){.lang button:hover{color:#fff;border-color:#ffffff77;background:#ffffff26}}
+@media(min-width:721px) and (max-width:1100px){.lang button{padding:13px 16px;letter-spacing:.12em}.lang button[lang=km]{letter-spacing:.12em}}
+@media(min-width:721px) and (max-width:1000px){.lang button{padding:13px 12px;letter-spacing:.1em}.lang button[lang=km]{letter-spacing:.1em}}
+
+
+/* ---- footer tagline stands straight (was italic) ---- */
+footer .tag{font-style:normal}
+
+/* ---- "Join the home" button when recruiting is OPEN (JOIN_OPEN = true in script.js): a clickable white pill ---- */
+a.pill.open{background:#fff;color:#000;border-color:#fff;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+a.pill.open i{background:#000}
+@media (hover:hover){a.pill.open:hover{background:#ffffff1a;color:#fff;border-color:#ffffff66}a.pill.open:hover i{background:#fff}}
+a.pill.open:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* ---- footer "Latest drop": small looping video rectangle (set up in script.js, LATEST_DROP) ---- */
+.fld-v{display:block;position:relative;width:100%;max-width:320px;aspect-ratio:16/9;margin:0 0 20px;border-radius:16px;overflow:hidden;border:1px solid #ffffff26;background:linear-gradient(140deg,#1b1d22,#0b0b0c 60%,#25282e);transition:border-color .3s,transform .4s var(--e)}
+.fld-v[hidden]{display:none}
+.fld-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(var(--zoom,1));transform-origin:center}
+@media (hover:hover){.fld-v:hover{border-color:#ffffff66;transform:translateY(-2px)}}
+.fld-v:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* long video titles: slightly smaller so they stay tidy (about 3 lines) */
+.flatest .fld-t{font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.3;overflow-wrap:anywhere}
+.fld-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(var(--zoom,1));transform-origin:center}
+
+/* Latest drop text: a little smaller (title ~17px, description ~13px). Change these two numbers to resize. */
+.flatest .fld-t{font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.35;margin-bottom:6px}
+.flatest .fld-d{font-size:13px;line-height:1.5;margin-bottom:20px}
+
+
+/* =====================================================================
+   ARTIST PAGE BANNER WITH A PHOTO  (only when the artist has hero:'assets/...' in script.js)
+   The WHOLE photo is shown (nothing cropped), starting a little below the menu bar. The name, tagline and
+   social links sit on the photo, like the BL4ZE C0AT > PROFILE line. The animation stays on top of it:
+   drifting grid, light beams, spinning star and floating particles. The photo's left/right edges fade softly
+   into the dark background on very wide screens, and its bottom fades into the page.
+   ===================================================================== */
+.abanner.has-img{height:auto;min-height:0;display:block;padding:var(--bgap,132px) 0 0}   /* --bgap = space between the top of the page and the photo. Bigger number = bigger gap under the menu bar */
+.abanner.has-img .bimg{position:relative;inset:auto;z-index:-4;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--bgap,132px) - 8px + var(--bextra,0px));margin:0 auto;animation:none;   /* --bextra: on wide screens the photo is limited to the screen height so it is seen whole. Set --bextra:150px in the line above (next to --bgap) for a bigger photo; the bottom of the page banner then needs a small scroll. */
+  -webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.abanner.has-img .stage{z-index:-3;background:
+  linear-gradient(#ffffff12 1px,#0000 1px) 0 0/84px 84px,
+  linear-gradient(90deg,#ffffff12 1px,#0000 1px) 0 0/84px 84px,
+  linear-gradient(180deg,#000000b3,#0000 16%),
+  radial-gradient(ellipse 75% 85% at 50% 50%,#0000 45%,#00000066 100%)}
+.abanner.has-img .spot{opacity:.55;z-index:-1}
+.abanner.has-img .spot.b{opacity:.3}
+.abanner.has-img .bigstar{opacity:.14;z-index:-1}
+.abanner.has-img canvas{z-index:-2}
+.abanner.has-img::after{height:46%}
+.abanner.has-img .herocrumb{top:calc(var(--bgap,132px) + 18px);text-shadow:0 1px 10px #000}
+/* name + tagline + links on the photo (bottom left) */
+.abanner.has-img .bintro{position:absolute;left:0;right:0;bottom:clamp(22px,3.6vw,52px);z-index:3}
+.abanner.has-img .bintro h1.big{font-size:clamp(2.4rem,6.2vw,6rem);text-shadow:0 2px 28px #000a}
+.abanner.has-img .bintro .atag{margin-top:14px;font-size:clamp(16px,1.5vw,19px);color:#fff;font-style:italic;font-weight:600;text-shadow:0 1px 14px #000}
+.abanner.has-img .bintro .hsoc{margin-top:14px}
+.abanner.has-img .bintro .hsoc a{text-shadow:0 1px 10px #000}
+/* phones: crumb sits above the photo, the name block sits right under it, slightly overlapping the faded bottom of the photo */
+@media(max-width:700px){
+ .abanner.has-img{--bgap:150px;padding-bottom:0}
+ .abanner.has-img .herocrumb{top:100px}
+ .abanner.has-img .bimg{max-height:none;width:100%}
+ .abanner.has-img::after{display:none}
+ .abanner.has-img .bintro{position:relative;bottom:auto;margin-top:-30px;padding-bottom:34px}
+ .abanner.has-img .bintro h1.big{font-size:clamp(2.2rem,11vw,3.4rem)}
+}
+/* very short laptop screens: keep the photo from becoming tiny */
+@media(min-width:701px) and (max-height:620px){.abanner.has-img .bimg{max-height:none}}
+
+/* =====================================================================
+   FULL-SIZE PHOTO BANNER (v20): the photo fills the whole screen (behind the menu bar), the name sits ON the photo
+   under the BL4ZE C0AT > PROFILE line; tagline + social links are in the strip right below the photo.
+   ===================================================================== */
+@media(min-width:701px){
+ /* --bgap = the small gap between the top of the page and the photo (the menu bar sits in this gap). Bigger number = bigger gap. */
+ .abanner.has-img{--bgap:102px;height:auto;min-height:0;padding:var(--bgap) 0 0;overflow:hidden;display:block}
+ .abanner.has-img .bimg{position:relative;inset:auto;width:100%;max-width:none;height:auto;max-height:none;margin:0;z-index:-4;-webkit-mask-image:linear-gradient(180deg,#0000,#000 22px);mask-image:linear-gradient(180deg,#0000,#000 22px)}
+ .abanner.has-img::after{height:34%}
+ .abanner.has-img .herocrumb{top:calc(var(--bgap) + 22px)}
+ .abanner.has-img .bintro{bottom:clamp(6px,1vw,14px)}
+ .abanner.has-img .bintro h1.big{font-size:clamp(3rem,9vw,8.5rem)}
+}
+.aintro.aintro-photo{padding-top:clamp(4px,.6vw,10px);padding-bottom:clamp(8px,2vw,24px)}
+.aintro.aintro-photo .atag{margin-top:0}
+
+/* social links: arrow appears on hover / keyboard focus (the underline stays). The arrow's space is always kept, so nothing jumps. */
+.hsoc a{display:inline-flex;align-items:center;gap:.5em}
+.hsoc a::before{content:"";order:2;flex:none;width:.95em;height:.95em;background:currentColor;opacity:0;transform:translate(-5px,3px);transition:opacity .35s,transform .45s var(--e);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
+.hsoc a:focus-visible::before{opacity:1;transform:none}
+@media(hover:hover){.hsoc a:hover::before{opacity:1;transform:none}}
+@media(min-width:701px){.aintro.aintro-photo{margin-top:-20px;position:relative;z-index:2}}
+
+/* =====================================================================
+   MEMBER PAGE INTERACTION (v28)
+   1) "PLAYER 01_": the underscore blinks like a cursor.
+   2) Personal background rows react on hover: a soft light bar, the row slides in a little, the label turns white.
+   3) The photo tilts toward the mouse, a light follows the cursor and a shine sweeps over it (script.js, "member photo").
+   ===================================================================== */
+.mno::after{content:"_";margin-left:3px;animation:mnoblink 1s steps(1) infinite}
+@keyframes mnoblink{50%{opacity:0}}
+/* ---- Personal background rows: hover (v34) ----
+   The text ZOOMS in a little on hover and zooms back out when the mouse leaves (it does not slide left or right).
+   The row never changes size or padding and nothing is drawn outside the line, so every line and the light stay exactly the same width (W). */
+.mbody dl>div{position:relative;transition:background .4s var(--e),border-color .4s}
+/* a thin white line grows along the bottom edge of the row, from left to right (same width as the row line) */
+.mbody dl>div::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#ffffffb3;transform:scaleX(0);transform-origin:left center;transition:transform .55s var(--e)}
+/* zoom: scale grows from the left edge of each text, so the text stays aligned with the heading */
+.mbody dt{transform-origin:left center;transition:color .3s,transform .5s var(--e)}
+.mbody dd{transform-origin:left center;transition:transform .5s var(--e);padding-right:12px} /* the 12px keeps long values inside the line while zoomed */
+@media(hover:hover){
+ /* soft light that fades from left to right, exactly as wide as the line */
+ .mbody dl>div:hover{background:linear-gradient(90deg,#ffffff1c,#ffffff08 55%,#0000)}
+ .mbody dl>div:hover::before{transform:scaleX(1)}
+ .mbody dl>div:hover dt{color:#fff;transform:scale(1.06)}
+ .mbody dl>div:hover dd{transform:scale(1.04)}
+}
+/* reduced motion: no zoom or growing line, only the colour change */
+@media(prefers-reduced-motion:reduce){.mbody dt,.mbody dd,.mbody dl>div::before{transition:none}.mbody dl>div:hover dt,.mbody dl>div:hover dd{transform:none}.mbody dl>div:hover::before{transform:scaleX(0)}}
+.mppic{transition:transform .25s ease-out,box-shadow .35s;will-change:transform}
+.mppic::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;translate:-120% 0;
+ background:linear-gradient(105deg,transparent 40%,#ffffff2a 50%,transparent 60%);animation:mpsweep 6s ease-in-out infinite}
+@keyframes mpsweep{0%,55%{translate:-120% 0}100%{translate:120% 0}}
+.mppic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff38,#0000 45%)}
+@media(hover:hover){.mppic:hover{box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff33}.mppic:hover::after{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mno::after{animation:none}.mppic::before{animation:none}}
+
+/* ---- Project tabs on phones (v32) ----
+   Under 700px the tabs are rounded chips, 44px tall for a thumb. The same gliding element is now a white pill that slides (even to the second row)
+   behind the selected chip, which turns black text on white. */
+@media(max-width:700px){
+ .ptabs{border-bottom:0;padding-bottom:0;gap:10px}
+ .ptabs button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:0;font-size:12px;letter-spacing:.1em;border:1px solid #ffffff30;border-radius:999px;background:#ffffff0d;transition:color .3s var(--e),border-color .3s var(--e),transform .2s var(--e)}
+ .ptabs button::after{display:none}
+ /* the chip that BECOMES selected waits .15s before its text turns black, so black text never shows on a dark background before the pill arrives.
+    (A chip that is being left changes straight away, using the rule above.) */
+ .ptabs button[aria-pressed=true]{color:#000;background:transparent;border-color:transparent;transition:color .3s var(--e) .15s,border-color .3s var(--e) .15s,transform .2s var(--e)}
+ .ptabs button:active{transform:scale(.95)}
+ .ptabs button[aria-pressed=true]:active{color:#000}
+ .ptabs button:focus-visible{outline-offset:3px;border-radius:999px}
+ .ptabs::after{z-index:0;top:0;bottom:auto;height:var(--ih);border-radius:999px;transform:translate(var(--ix),var(--iy))}
+ .ptabs.ready::after{transition:transform .55s var(--e),width .55s var(--e),height .55s var(--e)}
+}
+
+/* ---- YouTube project cards (v33) ----
+   .ph.yt = a card picture that is a YouTube thumbnail. The grey placeholder text and glow are hidden, a round play button sits in the middle,
+   and the whole card is one big link (hover: picture zooms a little and the play button grows; press: card sinks a tiny bit). */
+/* round glass play button: ::before is the circle, ::after is the rounded triangle. On hover the circle turns white, the triangle turns black and both grow a little. */
+.ph.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0}
+.ph.yt::before{content:"";position:absolute;inset:auto;left:50%;top:50%;width:var(--pb,64px);height:var(--pb,64px);margin:calc(var(--pb,64px)/-2) 0 0 calc(var(--pb,64px)/-2);border-radius:50%;z-index:2;
+ background:#ffffff2e;border:1.5px solid #ffffff99;box-shadow:0 10px 30px #0006,inset 0 0 0 1px #ffffff1a;
+ -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:transform .5s var(--e),background-color .35s,border-color .35s}
+.ph.yt::after{content:"";position:absolute;left:50%;top:50%;bottom:auto;width:calc(var(--pb,64px)*.38);height:calc(var(--pb,64px)*.38);margin:calc(var(--pb,64px)*-.19) 0 0 calc(var(--pb,64px)*-.19);z-index:3;font-size:0;background:#fff;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.2c0-1 1.1-1.6 2-1.1l9.6 6.3c.8.5.8 1.7 0 2.2L10 18.9c-.9.5-2-.1-2-1.1z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.2c0-1 1.1-1.6 2-1.1l9.6 6.3c.8.5.8 1.7 0 2.2L10 18.9c-.9.5-2-.1-2-1.1z'/%3E%3C/svg%3E") center/contain no-repeat;
+ transition:transform .5s var(--e),background-color .35s}
+@media(hover:hover){
+ .card:hover .ph.yt::before{transform:scale(1.1);background:#fff;border-color:#fff}
+ .card:hover .ph.yt::after{transform:scale(1.1);background:#000}}
+.card:active .ph.yt::before,.card:active .ph.yt::after{transform:scale(.94)}
+/* long video titles: normal capitals exactly like on YouTube, a little taller line spacing so wrapped lines (and Korean letters, emoji) never touch */
+.card h3{text-transform:none;font-weight:600;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.2;letter-spacing:-.015em;text-wrap:pretty;word-break:keep-all;overflow-wrap:break-word;width:100%;max-width:none;text-align:left}
+.card{transition:transform .25s var(--e)}
+.card:active{transform:scale(.985)}
+.card:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){.card,.ph.yt::before,.ph.yt::after{transition:none}}
+
+
+/* ---- v37: YouTube-style video cards (same proportions as YouTube's home grid) ----
+   thumbnail 16:9, 12px corners | title 16px / 22px, max 2 lines | meta 14px / 20px grey | gaps 16px across, 36px down
+   laptop/desktop = 3 per row | tablet = 2 | phone = 1 column, full width, slightly smaller text */
+.agrid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:36px}
+@media(max-width:999px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{--pb:64px}
+.card .ph{aspect-ratio:16/9;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.card h3,html[lang=km] .card h3.kh{font-size:16px;font-weight:600;line-height:22px;letter-spacing:-.005em;margin:0 0 4px;width:100%;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.card .meta,html[lang=km] .meta.kh{display:block;font-size:14px;line-height:20px;color:var(--si)}
+@media(max-width:600px){
+ .agrid{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .card{--pb:56px}
+ .card h3,html[lang=km] .card h3.kh{font-size:15px;line-height:21px}
+ .card .meta,html[lang=km] .meta.kh{font-size:13px;line-height:19px}
+}
+
+/* ---- v42: Personal background rows, hover: the soft white light RISES from the bottom of the row to the top (not left to right) ----
+   ::after = the light, grows upward (bottom edge fixed). ::before = the thin white line on the bottom edge, fades in with it. Text zoom is unchanged. */
+.mbody dl>div{isolation:isolate;overflow:visible}
+.mbody dl>div::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#ffffff2e 0%,#ffffff14 55%,#ffffff08 100%);transform:scaleY(0);transform-origin:center bottom;transition:transform .5s var(--e)}
+.mbody dl>div::before{transform:none;opacity:0;transform-origin:center;transition:opacity .4s ease}
+@media(hover:hover){
+ .mbody dl>div:hover{background:none}
+ .mbody dl>div:hover::after{transform:scaleY(1)}
+ .mbody dl>div:hover::before{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.mbody dl>div::after{transition:none}.mbody dl>div:hover::before{opacity:1}}
+
+/* ---- v43: blend the hover light softly into the page (no hard edges) ----
+   The light is a soft glow that rises from the bottom and fades out on the left, right and top, so no edge looks cut.
+   The thin bottom line also fades out at both ends. */
+.mbody dl>div::after{background:radial-gradient(ellipse 80% 125% at 50% 100%,#ffffff2b 0%,#ffffff17 40%,#ffffff08 70%,#ffffff00 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.mbody dl>div::before{background:linear-gradient(90deg,#ffffff00 0,#ffffffb3 22%,#ffffffb3 78%,#ffffff00 100%)}
+
+/* ======================================================================
+   PROJECT section (v44): project cards + project page + photo viewer
+   Uses the site's own colours, fonts, glass and pill look. Class names start with "pj".
+   ====================================================================== */
+/* --- list cards --- */
+.pj .pjc{position:relative;overflow:hidden;border-radius:12px;margin-bottom:12px;isolation:isolate;background:#0b0b0c}
+.pj .pjc .ph{margin:0;border-radius:0}
+.pj .ph.yt::before,.pj .ph.yt::after{display:none} /* this card opens the project page, so no play circle */
+.pjc::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0000 55%,#000000a6);opacity:.9;transition:opacity .4s var(--e)}
+.pjnew{position:absolute;left:12px;top:12px;z-index:3;background:#fff;color:#000;font:800 11px/1 var(--b);letter-spacing:.14em;padding:6px 11px;border-radius:999px}
+.pjar{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff4d;color:#fff;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);transition:transform .35s var(--e),background .3s,color .3s}
+.pjar svg{width:16px;height:16px}
+.pjbd{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;gap:8px}
+.pjbd span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#0000008c;border:1px solid #ffffff26;font:700 12px/1 var(--b);letter-spacing:.06em;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pjbd svg{width:13px;height:13px;fill:currentColor}
+.pjv{position:absolute;right:12px;bottom:12px;z-index:3;padding:7px 13px;border-radius:999px;background:#fff;color:#000;font:700 11px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s var(--e);pointer-events:none}
+@media(hover:hover){
+ .pj:hover .pjv{opacity:1;transform:none}
+ .pj:hover .pjar{transform:translate(2px,-2px);background:#fff;color:#000}
+ .pj:hover .pjbd{opacity:0;transition:opacity .2s}
+ .pj:hover h3{text-decoration:underline;text-underline-offset:3px}}
+.pjbd{transition:opacity .3s}
+@media(hover:none){.pjv{display:none}}
+.pjyr{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:0;font:700 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--si)}
+.pjyr::after{content:"";flex:1;height:1px;background:#ffffff1f}
+.pjyr:not(:first-child){margin-top:12px}
+.pjmore{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}
+
+/* --- project page --- */
+.pjpage{padding-bottom:0}
+.pjh{margin-top:clamp(20px,2.6vw,30px);font-size:clamp(1.7rem,3.8vw,3.1rem);line-height:1.1;text-transform:none;letter-spacing:-.025em;font-weight:800;max-width:none;text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+.pjd{margin:14px 0 0;font-size:14px;letter-spacing:.06em}
+.pjmain{max-width:none}
+.pjvid{display:block;position:relative;margin-top:clamp(24px,3.4vw,40px);border-radius:18px;overflow:hidden;border:1px solid #ffffff1f;--pb:84px;box-shadow:0 24px 60px #0008}
+.pjvid .ph{aspect-ratio:16/9;border-radius:0;margin:0}
+.pjv2{display:block;--pb:52px;transition:transform .25s var(--e)}
+.pjv2:active{transform:scale(.985)}
+.pjv2:focus-visible,.pjvid:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media(hover:hover){
+ .pjvid:hover .ph.yt::before,.pjv2:hover .ph.yt::before{transform:scale(1.1);background:#fff;border-color:#fff}
+ .pjvid:hover .ph.yt::after,.pjv2:hover .ph.yt::after{transform:scale(1.1);background:#000}
+ .pjvid:hover img,.pjv2:hover img{transform:scale(1.03)}}
+.pjvid img,.pjv2 img{transition:transform .8s var(--e)}
+.pjbtn{margin-top:22px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px}
+.pjwatch{width:100%;text-align:center}
+.pjchips{display:flex;flex-wrap:wrap;gap:14px}
+.pjk{margin:clamp(44px,6.5vw,80px) 0 18px;max-width:none;font:700 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--si)}
+.pjk.s{margin:26px 0 14px}
+.pjmv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+@media(max-width:600px){.pjmv{grid-template-columns:minmax(0,1fr)}}
+.pjt{position:relative;border-radius:12px;overflow:hidden;border:1px solid #ffffff1f}
+.pjt .ph{aspect-ratio:16/9;border-radius:0;margin:0}
+.pjt b{position:absolute;right:10px;top:10px;z-index:4;padding:5px 9px;border-radius:999px;background:#000000a6;border:1px solid #ffffff33;font:700 11px/1 var(--b);letter-spacing:.08em;color:#fff}
+.pjvt{margin:10px 0 0;max-width:none;font-size:15px;font-weight:600;line-height:1.35;color:#fff;overflow-wrap:anywhere}
+
+/* photo tiles: poster, group photo, members, guests */
+.pjph{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;background:#0b0b0c;isolation:isolate;border:1px solid #ffffff1f;transition:transform .35s var(--e),box-shadow .35s var(--e)}
+.pjph img,.pjph .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0;aspect-ratio:auto;z-index:0;transition:transform .9s var(--e)}
+.pjph .ph::after{font-size:10px;left:10px;right:10px;bottom:38px;line-height:1.3}
+.pjph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0000 52%,#000000c7)}
+.pjn{position:absolute;left:14px;right:14px;bottom:13px;z-index:2;font:800 clamp(15px,1.5vw,19px)/1.1 var(--d);letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 1px 8px #000a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjz{position:absolute;right:10px;top:10px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ffffffe6;color:#111;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s var(--e);pointer-events:none}
+.pjz svg{width:15px;height:15px}
+.pjph:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:hover){
+ .pjph:hover{transform:translateY(-4px);box-shadow:0 0 0 2px #ffffffb3,0 16px 30px #000a}
+ .pjph:hover img,.pjph:hover .ph{transform:scale(1.04)}
+ .pjph:hover .pjz{opacity:1;transform:none}}
+@media(hover:none){.pjph:active{transform:scale(.97)}}
+.pjmem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pjmem .pjph{aspect-ratio:4/5}
+@media(min-width:700px){.pjmem{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+/* poster + group photo: a row you can swipe or drag sideways */
+.pjrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 2px 10px;margin:0 -2px;cursor:grab;align-items:flex-start}
+.pjrail::-webkit-scrollbar{display:none}
+.pjrail.dg{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.pjrail .pjph{flex:none;scroll-snap-align:start}
+.pjrail{--pw:clamp(220px,30vw,320px);--ph:calc(var(--pw)*1.25)} /* poster and group photo are the same height */
+.pjrail .pjpo{width:var(--pw);height:var(--ph);aspect-ratio:auto}
+.pjrail .pjgr{height:var(--ph);width:calc(var(--ph)*16/9);aspect-ratio:auto}
+.pjdots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.pjdots[hidden]{display:none}
+.pjdots i{width:7px;height:7px;border-radius:4px;background:#ffffff40;transition:width .3s var(--e),background .3s}
+.pjdots i.on{width:18px;background:#fff}
+.pjhint[hidden]{display:none}
+.pjhint{margin:12px auto 0;text-align:center;max-width:none;font-size:13px}
+.pjpage>:last-child{margin-bottom:clamp(40px,6vw,72px)}
+
+/* --- big photo viewer (opens over the page) --- */
+.lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:70px 20px 40px;background:#000000e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lb.on{display:flex;animation:lbin .3s var(--e)}
+@keyframes lbin{from{opacity:0}}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.lb figure img{display:block;width:auto;height:auto;max-width:min(92vw,900px);max-height:min(76vh,760px);border-radius:16px;box-shadow:0 30px 80px #000c}
+.lb figure .ph{height:auto;margin:0;border-radius:16px}
+.lb figure.r45 .ph{width:min(86vw,calc(min(72vh,640px)*.8));aspect-ratio:4/5}
+.lb figure.r169 .ph{width:min(92vw,900px);aspect-ratio:16/9}
+.lb figcaption{font:800 clamp(18px,2vw,24px)/1.1 var(--d);letter-spacing:-.01em;text-transform:uppercase;text-align:center}
+.lb small{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:22px;color:var(--si);font:700 13px/1 var(--b);letter-spacing:.14em}
+.lx,.ln{position:absolute;z-index:2;border:1px solid #ffffff33;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,color .25s,transform .25s var(--e)}
+.lx{top:calc(14px + env(safe-area-inset-top,0px));left:18px;width:44px;height:44px}
+.ln{top:50%;width:52px;height:52px;margin-top:-26px}
+.lx svg{width:18px;height:18px}.ln svg{width:22px;height:22px}
+.lp{left:clamp(10px,2.5vw,32px)}.lr{right:clamp(10px,2.5vw,32px)}
+.ln[hidden]{display:none}
+@media(hover:hover){.lx:hover,.ln:hover{background:#fff;color:#000}}
+.ln:active,.lx:active{transform:scale(.92)}
+.lx:focus-visible,.ln:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){.ln{width:42px;height:42px;margin-top:-21px}.lp{left:6px}.lr{right:6px}}
+@media(prefers-reduced-motion:reduce){.lb.on{animation:none}.pjph,.pjph img,.pjph .ph,.pjar,.pjv,.pjvid img,.pjv2 img{transition:none}}
+/* Khmer */
+html[lang=km] .pjk.kh,html[lang=km] .pjyr.kh,html[lang=km] .pjnew.kh,html[lang=km] .pjv.kh{letter-spacing:0;text-transform:none;font-size:14px;line-height:1.5}
+html[lang=km] .pjk.kh{margin-top:clamp(44px,6.5vw,80px)}
+
+/* v44b: jump links look like the profile's social links (Facebook, YouTube...), with even spacing under the Watch button */
+.pjbtn{gap:44px}
+@media(max-width:520px){.pjbtn{gap:34px}}
+.pjchips{margin-top:0}
+.pjchips a::before{display:none}
+/* v44b: on laptop/tablet the poster + group photo fill the full content width (same left and right edge as the member photos) */
+@media(min-width:700px){
+ .pjrail{overflow:visible;scroll-snap-type:none;cursor:default}
+ .pjrail .pjpo{flex:36 1 0;min-width:0;width:auto;height:auto;aspect-ratio:4/5}
+ .pjrail .pjgr{flex:80 1 0;min-width:0;width:auto;height:auto;aspect-ratio:16/9}}
+
+/* v44c: no play circle on the project page pictures (the whole picture is still a link to the video) */
+.pjvid .ph.yt::before,.pjvid .ph.yt::after,.pjv2 .ph.yt::before,.pjv2 .ph.yt::after{display:none}
+
+/* v44d: project cards.
+   Resting = white NEW tag, glass arrow, dark video / photo counters.
+   Hover   = glass VIEW PROJECT button and brighter glass arrow (counters step aside), title underline, picture zooms gently. NEW stays white. */
+.pj .pjc .ph img{transition:transform .9s var(--e)}
+.pj .pjar{transition:opacity .25s,transform .35s var(--e),background .3s,color .3s}
+.pjv{background:#ffffff1f;color:#fff;border:1px solid #ffffff4d;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);text-shadow:0 1px 6px #0005}
+@media(hover:hover){
+ .pj:hover .pjv{background:#ffffff33;border-color:#ffffff80}
+ .pj:hover .pjar{opacity:0;transform:none}
+ .pj:hover .pjc .ph img{transform:scale(1.04)}}
+
+/* v44e: the zoom icon that appears on photo tiles when hovering is glass, like the VIEW PROJECT button */
+.pjz{background:#ffffff26;color:#fff;border:1px solid #ffffff66;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+
+/* v45: footer box has more space at the left and right (lines up with the menu bar) */
+footer{margin-left:clamp(12px,2.6vw,50px);margin-right:clamp(12px,2.6vw,50px)}
+/* v45: Latest drop - bigger picture on tablet / phone, and the WATCH NOW button is exactly as wide as the picture */
+.flatest{--dw:320px}
+@media(max-width:1000px){.flatest{--dw:560px}}
+.fld-v{max-width:var(--dw)}
+.flatest .btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:var(--dw)}
+.flatest .btn[hidden]{display:none}
+/* v45: Duo Dance - the artist and the collaboration guests share one row */
+.pjduo{--g:12px;--cols:2;display:flex;flex-wrap:wrap;gap:0 var(--g);align-items:flex-start}
+.pjduo>div{max-width:100%;width:calc((100% - (var(--cols) - 1)*var(--g))/var(--cols)*var(--n) + (var(--n) - 1)*var(--g))}
+.pjduo .pjmem{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g)}
+@media(min-width:700px){.pjduo{--g:16px;--cols:4}}
+
+/* v46: Home headline - tighter gap between the lines */
+.hero h1.big{line-height:.9}
+/* v46: Join card - text sits a little lower so it looks centered in the box */
+.join{padding-top:calc(clamp(28px,4vw,56px) + 6px);padding-bottom:calc(clamp(28px,4vw,56px) - 6px)}
+
+/* v47: laptop screens (short window): Home / About headline sits in the middle of the space under the menu bar */
+@media(min-width:1000px) and (max-height:860px){.hero:not(.abanner){align-items:center;padding-top:96px;padding-bottom:0}}
+
+/* v48: phones - the wide BL4ZE C0AT group strip stays fully visible, and the name sits under it instead of on top of the faces */
+@media(max-width:700px){.abanner.has-img .bintro{position:static;margin-top:16px}}
+
+/* v55: BL4ZE C0AT's banner now has the SAME size and behaviour as INHYEOL's (the old BL4ZE-only height limit was removed).
+   To limit its height again, add this line:  .abanner.has-img[aria-label="BL4ZE C0AT"] .bimg{max-height:min(84svh,880px);object-fit:cover}  */
+
+/* v49: YouTube-style video cards (Video Reaction, Vlogs) */
+.card.yc .yct{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#101012}
+.card.yc .yct .ph{aspect-ratio:auto;width:100%;height:100%;margin:0;border-radius:0}
+.card.yc .ph.yt::before,.card.yc .ph.yt::after{display:none}
+.card.yc .ycd{position:absolute;right:8px;bottom:8px;padding:4px 6px;border-radius:6px;background:#000000c7;color:#fff;font-size:12px;font-weight:600;line-height:1;letter-spacing:.02em}
+.card.yc .ycr{display:flex;gap:12px;margin-top:12px;align-items:flex-start}
+.card.yc .yca{flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff2e;font-size:13px;font-weight:700;letter-spacing:.02em;color:#fff}
+.card.yc .yca img{width:100%;height:100%;object-fit:cover}
+.card.yc .yctx{min-width:0}
+.card.yc .yctx h3{margin:0 0 4px;font-size:1.02rem;line-height:1.3;font-weight:600;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.yc .ycc,.card.yc .ycm{display:block;color:var(--si);font-size:.86rem;line-height:1.45}
+
+/* v50: closer to YouTube - dark round channel logo, grey details line: channel name, play icon + views, short "4d ago" */
+.card.yc .yct{border-radius:12px}
+.card.yc .yca{background:#000;border-color:#ffffff1f}
+.card.yc .ycm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;color:#aaa}
+.card.yc .ycv{display:inline-flex;align-items:center}
+.card.yc .ycp{width:11px;height:11px;margin-right:5px}
+
+/* v50b: title in the same plain style as YouTube, avatar without a ring */
+.card.yc .yctx h3{font-family:var(--b);font-weight:600;font-size:1rem;line-height:1.35;letter-spacing:0;margin:0 0 2px}
+.card.yc .yca{border:1px solid #ffffff2b;background:#0a0a0b;width:40px;height:40px;flex-basis:40px}
+.card.yc .ycm{font-size:.875rem}
+
+/* v51: details line exactly like YouTube ->  Channel name   ▷ views   4d ago
+   The three parts always stay on ONE line. If the screen is very narrow, only the channel name is
+   shortened with "…" (views and date never get cut). */
+.card.yc .ycm{flex-wrap:nowrap;gap:0 10px;white-space:nowrap;min-width:0}
+.card.yc .ycn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.card.yc .ycv,.card.yc .ycw{flex:none}
+
+/* v54: small laptop windows (721-800px wide): the full menu is shown, so make it a little more compact to always fit */
+@media(min-width:721px) and (max-width:800px){
+ nav a.l{font-size:12px;letter-spacing:.06em}
+ nav>ul>li:nth-child(1)>a.l{min-width:66px}nav>ul>li:nth-child(2)>a.l{min-width:116px}
+ nav>ul>li:nth-child(3)>a.l{min-width:88px}nav>ul>li:nth-child(4)>a.l{min-width:104px}
+ nav a.l{padding-left:8px;padding-right:8px}
+ .lang button{padding:13px 10px;letter-spacing:.06em}
+}
+
+.fld-v .fld-th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fld-v video{z-index:1}
+
+/* v59: card details line = Channel name · Date */
+.card.yc .ycm{gap:0 8px}
+.card.yc .ycw::before{content:"·";margin-right:8px}
+
+/* ===== v60 ARTIST WALL (home): style "Focus" + glowing white name sitting HALF behind the top of each photo =====
+   - desktop / laptop: side by side. The name tag follows the mouse, the photo you point at grows and stays in colour, the other one fades to dark grey
+   - phones and touch tablets (and very narrow windows): the artists stack and appear one by one while you scroll down */
+.wall{--fs:clamp(30px,6.6vw,112px);padding:calc(var(--fs)*.58 + clamp(20px,3vw,40px)) 0 clamp(28px,5vw,72px)}
+.wt,.wt.hv{z-index:auto}
+.tile{z-index:2}
+.wt.hv .tile{z-index:3}
+.tile::after{display:none!important}
+.tile img,.tile .ph{transition:filter .5s}
+.wback{position:absolute;left:50%;top:calc(var(--fs)*-.7);z-index:0;transform:translateX(calc(-50% + var(--fs)*var(--nk,0)));white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none;
+ font:800 var(--fs)/1 var(--d);letter-spacing:-.02em;text-transform:uppercase;color:#fff;
+ text-shadow:0 0 4px #fff,0 0 14px #fffffff2,0 0 34px #ffffffb3,0 0 70px #ffffff66,0 0 130px #ffffff40;
+ transition:opacity .5s,text-shadow .5s,transform .7s var(--e);animation:wpulse 3.6s ease-in-out infinite}
+.wt:nth-child(2) .wback{animation-delay:-1.8s}
+@keyframes wpulse{0%,100%{opacity:.9}50%{opacity:1}}
+@media(hover:hover){
+ .wall[data-h] .wt:not(.hv) .tile img,.wall[data-h] .wt:not(.hv) .tile .ph{filter:grayscale(1) brightness(.45)}
+ .wall[data-h] .wt:not(.hv) .wback{opacity:.3;animation:none}
+ .wall[data-h] .wt.hv .wback{animation:none;opacity:1;transform:translateX(calc(-50% + var(--fs)*var(--nk,0))) translateY(-6%);text-shadow:0 0 6px #fff,0 0 20px #fff,0 0 46px #fffffff0,0 0 90px #ffffff99,0 0 170px #ffffff66}
+}
+@media(prefers-reduced-motion:reduce){.wback{animation:none}}
+@media(hover:none),(max-width:700px){
+ .wall{--fs:clamp(30px,12.5vw,72px);flex-direction:column;flex-wrap:nowrap;align-items:center;gap:calc(var(--fs)*.58 + 34px);padding:calc(var(--fs)*.58 + 14px) 0 10px}
+ .wt{width:min(100%,560px);margin-top:0;align-self:center;transition-delay:0s!important}
+ .wallsec{padding:clamp(28px,8vw,56px) 0 clamp(14px,4vw,28px)}
+}
+
+/* v60: the VIEW PROJECT button on a project picture is the white pill again (as in the earlier version); it appears on hover, the arrow steps aside */
+.pjv{background:#fff;color:#000;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+@media(hover:hover){.pj:hover .pjv{background:#fff;border:0}}
+/* v60: on project cards the "Placeholder image" note sits top-left so it never overlaps the video / photo counters */
+.pj .pjc .ph::after{bottom:auto;top:16px;left:14px;right:60px}
+
+/* ===== v61: LATEST - POPULAR - OLDEST pills on Video Reaction and Vlogs (glass pills like the rest of the site, white = selected) ===== */
+.vsort{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(26px,3.6vw,44px) 0 clamp(20px,2.6vw,30px)}
+.vsort button{appearance:none;cursor:pointer;height:40px;padding:0 20px;border-radius:999px;font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:#e6e8ec;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s,border-color .3s,transform .3s var(--e)}
+@media(hover:hover){.vsort button:hover{background:#ffffff26;border-color:#ffffff59;color:#fff}}
+.vsort button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.vsort button:active{transform:scale(.97)}
+.vsort button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html[lang=km] .vsort button{letter-spacing:0;font-size:13px}
+@keyframes vsfx{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+.agrid.vsfx .card.yc{animation:vsfx .5s var(--e) both}
+@media(max-width:520px){.vsort{gap:8px}.vsort button{height:38px;padding:0 15px;font-size:11.5px;letter-spacing:.1em}}
+
+/* v62: view count in the small line under a video title (BL4ZE C0AT 🐾 · 1.2K views · Dec 10, 2026) */
+.card.yc .ycv::before{content:"·";margin-right:8px}
+
+/* ===== v66: NOKORA is a file inside the site (assets/fonts/Nokora-Variable.woff2, free SIL Open Font License) =====
+   Why a file and not the Google Fonts link: a file on your own website always loads, so Khmer never falls back to the Windows / phone default Khmer font.
+   It is ONE variable file that covers every weight 100-900 (the page uses 400 regular, 500 medium, 600 semibold, 700 bold; change any font-weight in this file to use the others).
+   unicode-range = it is used for Khmer letters only. Latin letters and numbers in Khmer mode still use Google Sans. */
+@font-face{
+ font-family:"Nokora";
+ font-style:normal;
+ font-weight:100 900;
+ font-display:swap;
+ src:url(assets/fonts/Nokora-Variable.woff2) format("woff2");
+ unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC;
+}
+
+/* ===== v68: RESPONSIVE CHECK FIXES (tested on iPhone SE / 13 Mini / 15 Pro Max, Galaxy Fold cover + open, Surface-Duo-size 540px and 1114px, iPad Mini / Pro, laptop, desktop; English + Khmer) =====
+   1) Links inside the small grey text lines (the email and Facebook links on the Contact page) were only 17px tall. On touch screens (pointer:coarse) they get padding so a finger can hit them easily (about 44px tall). */
+@media (pointer:coarse){.meta a{display:inline-block;padding:13px 0}}
+/* 2) The black name tags on photos (.lab) shrank to 10px on mid-size screens (foldables open, small laptops). 12px is the smallest that stays readable. */
+.lab{font-size:clamp(12px,1.05vw,13px)}

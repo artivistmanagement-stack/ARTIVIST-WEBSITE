@@ -1,0 +1,41 @@
+LIVE YOUTUBE NUMBERS FOR VIDEO REACTION AND VLOGS (optional, free)
+
+What you get: on every YouTube-style card the TITLE, the CHANNEL NAME, the VIEWS, the video length (like 8:01) and the
+upload time ("4d ago") come straight from YouTube and update by themselves (the page refreshes them every 2 minutes
+while it is open). If you rename the video or the channel on YouTube, the website follows. Without the key, the cards simply show what you typed (dur / views) or nothing.
+
+1. Go to https://console.cloud.google.com and sign in with the Google account you want to use.
+2. Create a project (any name, for example "ARTIVIST site").
+3. Open "APIs & Services" > "Library", search "YouTube Data API v3" and press Enable.
+4. Open "APIs & Services" > "Credentials" > "Create credentials" > "API key". Copy the key.
+5. IMPORTANT - press "Edit API key" and set:
+   - Application restrictions: "Websites" and add your website address, for example  https://yourwebsite.com/*
+   - API restrictions: "Restrict key" and choose only "YouTube Data API v3".
+   (The key is visible to anyone who opens the site's code. With these two restrictions nobody else can use it.)
+6. Open script.js, find the line that starts with  const YT_KEY=''  and paste the key between the quotes.
+7. Upload the site again. The numbers appear on your real website (they cannot appear when you open the
+   files from your computer, because the key is locked to your website address).
+
+Limits: the free allowance is 10,000 requests a day and this site uses about 1 request per visitor page, so it is plenty.
+If the key stops working (wrong address, quota used up), the cards quietly fall back to the typed values.
+
+NO-KEY MODE (v48): if you leave YT_KEY empty, the site now asks free public YouTube mirror services
+(the FREE_MIRRORS list in script.js) for the real title, channel name, views and upload date. It needs no account and
+no setup, and it refreshes every 2 minutes. These mirrors are run by volunteers and YouTube sometimes blocks them, so
+it can be slow or fail for a while. When all of them fail, the cards show what you typed. A YT_KEY (steps above) is the
+reliable option; if a key is present the site uses it instead of the mirrors.
+
+v49: the cards no longer show view counts. They show the title, then "Channel name  4d ago". The date is NOT taken from
+the list in script.js any more: it is the real upload date read live from YouTube, so it is always correct and updates
+by itself. Until YouTube answers (or if every source is down) the card shows only the channel name, never a wrong date.
+
+v57 - LATEST DROP (footer card) now follows the channel by itself: it shows the newest upload's title and "BL4ZE C0AT 🐾 · date posted".
+It uses the same YT_KEY if you add one (best), otherwise the free mirrors, otherwise the newest dated video in the BL4ZE C0AT lists in script.js.
+Settings are at the top of script.js in LATEST_DROP (auto, handle, channelId). The small 7-second clip above the title is still your own file
+(assets/latest-drop.mp4); it does not change by itself, so replace it when you want it to match a new release.
+
+v59 - VIDEO REACTION and VLOGS (BL4ZE C0AT) now work like the Latest Drop card:
+ * every card shows the video's YouTube thumbnail, its title, and  "BL4ZE C0AT 🐾 · date posted"
+ * a NEW upload whose title contains "react" (Video Reaction) or "vlog" (Vlogs) is added to the page by itself, newest first. You do not have to edit script.js.
+   (The words are in AUTO_SECTIONS in script.js.)  Videos you typed by hand are kept.
+ * if YouTube cannot be reached, the typed list is shown with the typed date (d:'YYYY-MM-DD').

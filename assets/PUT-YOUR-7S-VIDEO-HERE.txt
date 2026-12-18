@@ -1,0 +1,10 @@
+LATEST DROP VIDEO - put your 7-second clip in THIS folder
+
+1. Cut the first 7 seconds of your video (CapCut, Premiere, Photos...).
+2. Export: MP4, no sound is fine, about 640 px wide, under 2 MB.
+3. Name it exactly:  latest-drop.mp4
+4. Save it in this folder (assets), next to logo.png, then upload the site again.
+
+It starts playing in a loop in the footer "Latest drop" rectangle automatically.
+(Other name? Change clip:'assets/...' at the top of script.js, in LATEST_DROP.)
+You can delete this note file whenever you like.
