@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://www.googleapis.com https://returnyoutubedislikeapi.com https://yewtu.be https://inv.nadeko.net https://invidious.nerdvpn.net https://invidious.privacyredirect.com; object-src 'none'; base-uri 'none'; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' https://www.googleapis.com https://returnyoutubedislikeapi.com https://yt.lemnoslife.com https://yewtu.be https://inv.nadeko.net https://invidious.nerdvpn.net https://invidious.privacyredirect.com; object-src 'none'; base-uri 'none'; form-action 'self' https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARTIVIST — Independent Artist Management</title>
@@ -19,8 +19,13 @@
 <header><a class="logo" href="#/" aria-label="ARTIVIST home" data-i18n-aria="home.aria"><img alt="ARTIVIST" src="assets/logo.png"></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="nav.menu"><span></span><span></span><span></span></button>
 <nav id="nav" aria-label="Main" data-i18n-aria="nav.main"><ul>
-<li><a class="l" href="#/about" data-i18n="nav.about">ABOUT</a></li><li class="has"><a class="l" href="#/artists/bl4ze-c0at">BL4ZE C0AT</a><div class="dd" data-id="bl4ze-c0at"></div></li><li class="has"><a class="l" href="#/artists/inhyeol">INHYEOL</a><div class="dd" data-id="inhyeol"></div></li><li><a class="l" href="#/contact" data-i18n="nav.contact">CONTACT US</a></li></ul></nav>
-<div class="lang"><button type="button" id="langBtn"></button></div></header>
+<li><a class="l" href="#/about" data-i18n="nav.about">ABOUT</a></li><li class="has"><a class="l" href="#/artists/bl4ze-c0at">BL4ZE C0AT</a><div class="dd" data-id="bl4ze-c0at"></div></li><li class="has"><a class="l" href="#/artists/inhyeol">INHYEOL</a><div class="dd" data-id="inhyeol"></div></li><li><a class="l" href="#/contact" data-i18n="nav.contact">CONTACT US</a></li></ul>
+<!-- v84: MOBILE MENU FOOTER (only shows on phones, where the hamburger button exists; on laptop/tablet the normal top bar is used and this is hidden).
+     Language: tap EN or KH. The real switching is done by the same code as the top-bar language button (#langBtn), so nothing new to maintain. -->
+<div class="navfoot">
+  <div class="lgd lgd-foot"><button type="button" class="lgd-t" aria-expanded="false" aria-label="Language" data-i18n-aria="lang.group"><i aria-hidden="true"></i><span class="lgd-cur">ENG</span></button><div class="lgd-m"><button type="button" data-l="en" lang="en">ENG</button><button type="button" data-l="km" lang="km">KHM</button><button type="button" data-l="ko" lang="ko">KOR</button></div></div>
+</div></nav>
+<div class="lgd lgd-top"><button type="button" class="lgd-t" aria-expanded="false" aria-label="Language" data-i18n-aria="lang.group"><i aria-hidden="true"></i><span class="lgd-cur">ENG</span></button><div class="lgd-m"><button type="button" data-l="en" lang="en">ENG</button><button type="button" data-l="km" lang="km">KHM</button><button type="button" data-l="ko" lang="ko">KOR</button></div></div></header>
 
 <main id="app"></main>
 <footer><div class="w"><div class="fgrid">

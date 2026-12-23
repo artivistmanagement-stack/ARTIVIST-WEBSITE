@@ -60,3 +60,55 @@ v67 - Nokora moved to the FIRST place in all Khmer font lists (--b, --d, --kstac
 
 v68 - RESPONSIVE CHECK (every page, English + Khmer, phones / foldables / Surface Duo sizes / iPads / laptop / desktop): no sideways scrolling anywhere; menu, language switch, sort pills, tabs, project pages, photo viewer, member pages, contact form and back-to-top all work by touch.
  * Fixed: Contact-page email / Facebook links are now finger-sized on touch screens; photo name tags are never smaller than 12px.
+
+v69
+ * VIEWS (all devices): the page now asks yt.lemnoslife.com (live, no key) AND returnyoutubedislikeapi.com together and always keeps the HIGHEST number, so a cached / old number can never replace a fresh one. A YT_KEY (YOUTUBE-LIVE-SETUP.txt) is still the most reliable and is used first when present.
+ * DATES (all devices): cards now say "10 days ago / 3 weeks ago / 2 months ago" (Khmer too) and count up by themselves. The full date shows when you hover / long-press it.
+ * index.html + _headers: yt.lemnoslife.com added to connect-src.
+ * PHONES ONLY (max-width 600px): the Poster and Group photo slider on a project page now fits the screen, so the whole photo is visible.
+
+v70
+- PHONES ONLY (600px and narrower): profile photo is now a big, tall swipe photo (like the laptop). Swipe sideways to see all 4 members. Name stays on the screen. Tablet/laptop unchanged. Code: end of style.css ("v70"). Change the photo height with --ph.
+- SAMPLE pictures on the One Shot project (poster + group photo) so you can test the slider. Files: assets/projects/one-shot-poster.jpg and one-shot-group.jpg (replace them with the official photos, same file names). Line: script.js, One Shot project (poster:/group:).
+
+v71
+- PHONES ONLY (600px and narrower): the profile photo (4 panels) is cut into a 2x2 grid so ALL 4 members are visible, big and whole, no swiping. Same photo file, no new picture needed. Code: end of style.css ("v70b") + script.js (.hgrid, flag hero4:true on BL4ZE C0AT). Tablet/laptop unchanged.
+
+v72
+- FIX (phones): INHYEOL's profile picture was hidden by the v71 change. Now the wide strip is hidden on phones only for BL4ZE C0AT (the one with the 2x2 grid). INHYEOL shows his picture again.
+
+v73 (PHONES ONLY, 600px and narrower; tablet/laptop unchanged; no new JavaScript)
+- HOME: artist pictures zig-zag left/right, slide in from the side, float gently, small black tag (name + Group/Solo). Code: end of style.css ("v73").
+- BL4ZE C0AT PROFILE: the line "Synchronized movement. One identity." is replaced by the "Born from a shared passion..." text (it is the artist's bio:), "THE GROUP" heading + its paragraph are hidden, member photos are big, full width, and slide in. Personal info pages are NOT changed. Code: script.js (.abio-m, .bio-sec) + style.css.
+
+v74 (PHONES ONLY, 600px and narrower; tablet/laptop unchanged)
+- HOME: small black name tags removed from the artist pictures.
+- PROFILE star: the big background star is smaller (30vw).
+- INHYEOL profile: big tall picture like BL4ZE C0AT (uses assets/inhyeol-photo.jpg through heroM: in script.js, best size 1200x1500), bio text under the name, "THE ARTIST" heading + paragraph hidden.
+- Member photos are SQUARE (1:1) like the sample.
+
+v75 (PHONES ONLY, 600px and narrower)
+- Profile photo (BL4ZE C0AT and INHYEOL) = wide strip like the BIGHIT sample: the same photo the laptop uses, cropped to 2.35:1, full width. Name, text and links are under the picture. The 2x2 grid and the INHYEOL portrait are no longer used on phones. Code: end of style.css ("v75"); change 2.35 to change the height.
+
+v76 (ALL SCREEN SIZES)
+- Project / Performances filter chips are now ONE small row (ALL · GROUP · COLLAB · RELAY · DUO · SOLO). If they do not fit you swipe sideways (soft fade on the right). Short names are in i18n.js ("pcs.…", EN + Khmer); the full name is kept for screen readers. Code: end of style.css ("v76"). Nothing else changed.
+
+v77 (700px and narrower only)
+- Page tabs (Profile · Project · Performances & Events · Video Reaction · Vlogs): plain text like the breadcrumb, ONE swipe row, white underline under the current page; the row opens scrolled so the current tab is in view. Laptop/tablet wide screens unchanged.
+- Filter chips row: swiping stays inside the row, the chosen chip is scrolled fully into view (script.js place()).
+
+v78 (700px and narrower only)
+- Page tabs now read like a path: PROFILE › PROJECT › PERFORMANCES & EVENTS › VIDEO REACTION › VLOGS, underline under the current page. Code: end of style.css ("v78").
+
+v79 (700px and narrower only)
+- Page tabs: the long grey line is removed; only the white underline under the current page is shown.
+
+v80
+- Filter chips: laptop / tablet (701px and wider) are back to the earlier look (underlined text tabs, full names: GROUP PROJECT, COLLABORATION ...). Phones (700px and narrower) keep the new one-row small chips with short names (GROUP, COLLAB ...). Both name versions are in the page; CSS picks one (.lf = long, .ls = short).
+- Tested with a real touch drag: the filter chips row and the page tabs row both scroll sideways on a phone.
+
+v81 (all screen sizes)
+- Video Reaction + Vlogs: the "Popular" button is removed (only LATEST and OLDEST). The bar now uses the same style as the Project filter (class "ptabs"): underlined text tabs with a gliding underline on laptop/tablet, small swipe chips on phones. The old pill style was deleted from style.css. (The view-count sorting code is still in script.js, just not shown as a button; to bring it back add ['popular','vs.popular'] to the list in vsort.)
+v82: BL4ZE C0AT 'THE GROUP' section now uses the light (white) background like 'THE ARTIST'.
+v83: Khmer font changed from Nokora to Kantumruy Pro (self-hosted file).
+v84: phones (<=720px) - language (EN|KH) and colour mode (DARK | WHITE soon) moved into the hamburger menu footer; top-bar language button hidden on phones only. Laptop/tablet unchanged.

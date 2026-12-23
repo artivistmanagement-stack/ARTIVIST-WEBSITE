@@ -39,3 +39,8 @@ v59 - VIDEO REACTION and VLOGS (BL4ZE C0AT) now work like the Latest Drop card:
  * a NEW upload whose title contains "react" (Video Reaction) or "vlog" (Vlogs) is added to the page by itself, newest first. You do not have to edit script.js.
    (The words are in AUTO_SECTIONS in script.js.)  Videos you typed by hand are kept.
  * if YouTube cannot be reached, the typed list is shown with the typed date (d:'YYYY-MM-DD').
+
+v69 - WHY VIEW NUMBERS CAN LOOK WRONG WITHOUT A KEY
+The free no-key sources are not official. returnyoutubedislikeapi.com keeps its own CACHED copy of the view count (it can be days behind for some videos),
+and the free mirror sites are often down. From v69 the site asks yt.lemnoslife.com (a live, key-free copy of the YouTube API) at the same time and keeps the highest number,
+which fixes most cases. If a number is still behind YouTube, the only guaranteed fix is the YT_KEY above (YouTube's own numbers, free, about 5 minutes to set up).

@@ -335,7 +335,7 @@ section.pnav{padding:var(--pg) 0 calc(var(--pg) - var(--fg))}
 /* =====================================================================
    LANGUAGE SWITCHER  (EN | ខ្មែរ)  — same glass pill look as the menu
    ===================================================================== */
-:root{--kstack:"Nokora","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif}
+:root{--kstack:"Kantumruy Pro","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif}
 .lang{flex:none;margin-left:12px;position:relative;z-index:70}
 .lang button{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:42px;padding:10px 20px;background:#ffffff10;color:#fff;border:1px solid #ffffff2a;border-radius:999px;font:700 12px/1.3 var(--b);letter-spacing:.14em;cursor:pointer;transition:background .3s,border-color .3s,transform .2s}
 .lang button:active{transform:scale(.96)}
@@ -363,8 +363,8 @@ html[lang=km]{
     (older note) v63 KHMER MODE BODY FONT: Latin letters and numbers use GOOGLE SANS (400 regular, 500 medium, 600 semibold, 700 bold).
     Google Sans has no Khmer letters, so Khmer letters automatically use NOKORA (next in the list; it has every weight 100-900, so bold and semibold are real, not faked).
     Manrope is only the backup if Google Sans cannot load. Headings (--d) keep Bricolage for Latin brand names. */
- --b:"Nokora","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif;
- --d:"Nokora","Bricolage Grotesque","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",sans-serif}
+ --b:"Kantumruy Pro","Google Sans","Manrope","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",system-ui,sans-serif;
+ --d:"Kantumruy Pro","Bricolage Grotesque","Khmer UI","Leelawadee UI","Khmer Sangam MN","Hanuman",sans-serif}
 html[lang=km] body{font-size:18px;line-height:1.8}
 html[lang=km] .kh{letter-spacing:0!important;text-transform:none;font-style:normal;word-break:normal;overflow-wrap:break-word}
 /* a Latin name inside a Khmer heading keeps its English look */
@@ -443,18 +443,8 @@ html[lang=km] .ph::after{content:"រូបភាពជំនួស — សូ�
 /* 1) out: page, menu words and footer drift up and fade */
 #app,footer{transition:opacity .3s ease,transform .3s ease}
 nav a.l{transition:color .3s,border-color .3s,background .3s,opacity .3s ease,transform .3s ease}
-body.lf-out #app,body.lf-out footer{opacity:0;transform:translateY(-12px)}
-body.lf-out nav a.l{opacity:0;transform:translateY(-6px)}
 /* 3) in: blocks rise back one after another (delay comes from --i set in script.js) */
-@keyframes lfIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes lfInS{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-body.lf-in #app>*{animation:lfIn .7s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms + 40ms) backwards}
-body.lf-in nav>ul>li{animation:lfInS .5s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms) backwards}
-body.lf-in footer .fgrid>*,body.lf-in footer .fbar{animation:lfInS .6s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*1ms + 120ms) backwards}
 /* thin light bar that sweeps across the top while the language changes */
-#langbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:95;pointer-events:none;background:linear-gradient(90deg,transparent,#fff 40%,#cfe3ff 60%,transparent);transform:translateX(-100%);animation:lfBar 1s cubic-bezier(.65,0,.35,1) forwards}
-@keyframes lfBar{to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){#langbar{display:none}}
 
 /* ---- same place in both languages: menu bar ----
    Each menu pill has one fixed height and a fixed minimum width (the width of the English word), with the label centred.
@@ -996,16 +986,8 @@ footer{margin-left:clamp(12px,2.6vw,50px);margin-right:clamp(12px,2.6vw,50px)}
 .pj .pjc .ph::after{bottom:auto;top:16px;left:14px;right:60px}
 
 /* ===== v61: LATEST - POPULAR - OLDEST pills on Video Reaction and Vlogs (glass pills like the rest of the site, white = selected) ===== */
-.vsort{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(26px,3.6vw,44px) 0 clamp(20px,2.6vw,30px)}
-.vsort button{appearance:none;cursor:pointer;height:40px;padding:0 20px;border-radius:999px;font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:#e6e8ec;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s,border-color .3s,transform .3s var(--e)}
-@media(hover:hover){.vsort button:hover{background:#ffffff26;border-color:#ffffff59;color:#fff}}
-.vsort button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-.vsort button:active{transform:scale(.97)}
-.vsort button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-html[lang=km] .vsort button{letter-spacing:0;font-size:13px}
 @keyframes vsfx{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
 .agrid.vsfx .card.yc{animation:vsfx .5s var(--e) both}
-@media(max-width:520px){.vsort{gap:8px}.vsort button{height:38px;padding:0 15px;font-size:11.5px;letter-spacing:.1em}}
 
 /* v62: view count in the small line under a video title (BL4ZE C0AT 🐾 · 1.2K views · Dec 10, 2026) */
 .card.yc .ycv::before{content:"·";margin-right:8px}
@@ -1028,3 +1010,258 @@ html[lang=km] .vsort button{letter-spacing:0;font-size:13px}
 @media (pointer:coarse){.meta a{display:inline-block;padding:13px 0}}
 /* 2) The black name tags on photos (.lab) shrank to 10px on mid-size screens (foldables open, small laptops). 12px is the smallest that stays readable. */
 .lab{font-size:clamp(12px,1.05vw,13px)}
+
+/* ===== v69 PHONES ONLY (screens 600px wide or less; tablets, laptops and desktops are NOT changed) =====
+   POSTER AND GROUP PHOTO slider: before, each photo had a fixed size (the group photo was 489px wide on a 389px area), so on an iPhone you only ever saw part of it.
+   Now each photo is exactly as wide as the screen area, so you always see the WHOLE picture, and a swipe snaps to the next one.
+   Poster keeps its 4:5 shape, group photo keeps its 16:9 shape (the same shapes as on the laptop). */
+@media(max-width:600px){
+ .pjrail{gap:12px;align-items:center}
+ .pjrail .pjpo,.pjrail .pjgr{flex:0 0 100%;width:100%;max-width:100%;height:auto;scroll-snap-align:center}
+ .pjrail .pjpo{aspect-ratio:4/5}
+ .pjrail .pjgr{aspect-ratio:16/9}
+}
+
+/* =====================================================================
+   v70b - PHONES ONLY (600px and narrower): ALL 4 MEMBERS VISIBLE
+   The wide photo is 4 narrow panels side by side. On a phone that made a thin strip.
+   Now the SAME photo is cut into its 4 panels and shown as a 2 x 2 grid (.hgrid),
+   so every member is seen big and whole, no swiping. (Made in script.js, shown only here.)
+   Tablets / laptops are NOT touched.
+   ===================================================================== */
+.hgrid{display:none}
+@media(max-width:600px){
+  .abanner.has-img .hgrid ~ .bimg,.abanner.has-img .bimg-m ~ .bimg{display:none}   /* hide the wide strip on phones ONLY when the 2x2 grid exists (BL4ZE C0AT) */
+ .abanner.has-img .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0;margin:0;position:relative;z-index:-4}
+ /* each cell = one member panel. aspect-ratio = cell shape (smaller 2nd number = shorter cell). */
+ .hgrid i{display:block;aspect-ratio:1/1.4;background-size:400% auto;background-repeat:no-repeat}
+ .abanner.has-img::after{display:none}
+ /* name sits on the bottom of the grid, soft black fade behind it */
+ .abanner.has-img .bintro{position:relative;margin-top:-110px;padding-top:70px;padding-bottom:34px;background:linear-gradient(180deg,#0000,#000 62%)}
+ .abanner.has-img .herocrumb{text-shadow:0 1px 10px #000}
+}
+
+/* =====================================================================
+   v73 - PHONES ONLY (600px and narrower). Style inspired by the 2 phone videos:
+   HOME  : artist pictures zig-zag left / right, slide in from the side, float gently, small black name tag.
+   PROFILE (BL4ZE C0AT): name -> the "Born from a shared passion..." text (replaces the tagline),
+          "THE GROUP" heading removed, member photos big and full width with name tags.
+   Pure CSS (no new JavaScript). Tablet / laptop are NOT touched. Personal info pages are NOT touched.
+   ===================================================================== */
+.abio-m,.bimg-m{display:none}                       /* the bio text is only shown on phones */
+@media(max-width:600px){
+
+ /* ---------- HOME: zig-zag artist pictures ---------- */
+ .wall{align-items:stretch}
+ .wt:nth-child(odd){width:86%;align-self:flex-start}     /* big, left  */
+ .wt:nth-child(even){width:70%;align-self:flex-end}      /* smaller, right */
+ /* slide in from the side when it appears while scrolling (uses the site's own .rv reveal) */
+ .wt.rv:nth-child(odd){transform:translateX(-46px)}
+ .wt.rv:nth-child(even){transform:translateX(46px)}
+ .wt.rv.vis{transform:none}
+ /* gentle floating, started a little later for the 2nd picture so they never move together */
+ .wt .tile{animation:wfloat 6s ease-in-out infinite}
+ .wt:nth-child(even) .tile{animation-delay:-3s}
+ @keyframes wfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+ /* (the small black name tag on the home pictures was removed on request) */
+
+ /* ---------- PROFILE (groups): text under the name ---------- */
+ .aintro-photo:has(.abio-m) .atag{display:none}          /* hide "Synchronized movement. One identity." */
+ .abio-m{display:block;margin:0 0 22px;font:500 15.5px/1.65 var(--b);color:#e6e6ea;max-width:60ch}
+ .bio-sec{display:none}                                   /* remove "THE GROUP" heading + its paragraph */
+
+ /* ---------- PROFILE: member photos, big and full width ---------- */
+ .mwall{display:flex;flex-direction:column;gap:6px;margin:0 calc(-1*clamp(20px,5vw,72px));overflow:hidden}  /* overflow:hidden = the sideways slide-in never makes the page wider */      /* -22px = go edge to edge */
+ .mwall .mt,.mwall .mt:nth-child(even){margin-top:0;width:100%}
+ .mwall .mpicw{aspect-ratio:1/1}   /* square photos, like the sample (1280 x 1280) */
+ /* photos slide in from alternating sides */
+ .mwall .mt.rv:nth-child(odd){transform:translateX(-34px)}
+ .mwall .mt.rv:nth-child(even){transform:translateX(34px)}
+ .mwall .mt.rv.vis{transform:none}
+ .mwall .lab{font-size:14px;padding:8px 11px}
+ .mwall.one{margin:0}
+ /* phone-only tall picture (INHYEOL): same big look as the BL4ZE C0AT grid */
+ .abanner.has-img .bimg-m{display:block;position:relative;z-index:-4;width:100%;max-width:none;height:auto;aspect-ratio:4/5;object-fit:cover}
+ /* the big decorative star behind the profile picture: smaller on phones */
+ .abanner .bigstar{width:30vw;right:-2vw;top:120px}
+ .bio-sec+section{padding-top:34px!important}   /* air between the social links and MEMBERS */
+}
+
+/* =====================================================================
+   v75 - PHONES ONLY (600px and narrower): PROFILE PHOTO = WIDE STRIP like the sample (BIGHIT / BTS page)
+   The same wide photo the laptop uses, cropped to a wide shape (aspect-ratio 2.35 : 1) and shown full width.
+   The name, text and links sit UNDER the picture. Change 2.35 to make the strip taller (e.g. 2 = taller, 2.6 = thinner).
+   ===================================================================== */
+@media(max-width:600px){
+ .abanner.has-img .hgrid{display:none!important}          /* no more 2x2 grid */
+ .abanner.has-img .bimg,.abanner.has-img .hgrid ~ .bimg{display:block!important;width:100%;max-width:none;height:auto;aspect-ratio:2.35/1;object-fit:cover;object-position:50% 46%}
+ .abanner.has-img .bintro{margin-top:0;padding-top:20px;padding-bottom:6px;background:none}
+}
+
+/* =====================================================================
+   v76 - PROJECT FILTER CHIPS (ALL · GROUP · COLLAB · RELAY · DUO · SOLO) - PHONES / SMALL SCREENS ONLY (700px and narrower)
+   One small row of chips. If they do not fit, swipe sideways (soft fade on the right edge).
+   Short names come from i18n.js (keys "pcs.…"). The white "gliding" chip still works.
+   To change the chip size: height / padding / font-size below.
+   ===================================================================== */
+.ls{display:none}                      /* short chip names only on phones */
+@media(max-width:700px){
+ .ptabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;border-bottom:0;padding:0 34px 0 0;margin-top:clamp(22px,3vw,34px);
+  -webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000)}
+ .ptabs button{display:inline-flex;align-items:center;flex:none;height:36px;min-height:36px;padding:0 16px;margin-bottom:0;font-size:11px;letter-spacing:.14em;border:1px solid #ffffff33;border-radius:999px;background:#ffffff0d;white-space:nowrap}
+ .ptabs button::after{display:none}
+ .ptabs button[aria-pressed=true]{color:#000;background:transparent;border-color:transparent}
+ .ptabs::after{z-index:0;top:0;bottom:auto;height:var(--ih);border-radius:999px;transform:translate(var(--ix),var(--iy))}
+ .ptabs.ready::after{transition:transform .55s var(--e),width .55s var(--e),height .55s var(--e)}
+ @media(pointer:coarse){.ptabs button{height:40px;min-height:40px}}   /* a little taller to tap on touch screens */
+ .lf{display:none}.ls{display:inline}   /* phones: show the SHORT name (Group, Collab ...) */
+}
+
+/* =====================================================================
+   v77 - PHONES / SMALL SCREENS ONLY (700px and narrower)
+   1) FILTER CHIPS row: swipe sideways, every chip reachable, no page bounce while swiping the row.
+   2) PAGE TABS (Profile · Project · Performances & Events · Video Reaction · Vlogs):
+      plain text like the "BL4ZE C0AT > PROJECT" line, ONE row you can swipe, and a white UNDERLINE under the page you are on.
+   ===================================================================== */
+.ptabs{overscroll-behavior-x:contain;scroll-padding:0 40px}
+@media(max-width:700px){
+ .pnav .btns{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:26px;margin:0;padding:0 40px 0 0;border-bottom:1px solid #ffffff22;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),#0000)}
+ .pnav .btns::-webkit-scrollbar{display:none}
+ .pnav .btns .btn.g{flex:none;position:relative;padding:15px 0 14px;font:700 12px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+  background:none;border:0;border-radius:0;color:#a8a8b2;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .3s}
+ .pnav .btns .btn.g::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e)}
+ .pnav .btns .btn.g[aria-current=page]{background:none;color:#fff;border:0}
+ .pnav .btns .btn.g[aria-current=page]::after{transform:scaleX(1)}
+ .pnav .btns .btn.g:active{color:#fff;transform:none}
+ html[lang=km] .pnav .btns .btn.g.kh{font-size:13px;letter-spacing:.06em;line-height:1.5}
+}
+@media(hover:hover) and (max-width:700px){.pnav .btns .btn.g:hover{background:none;color:#fff}}
+
+/* v78 - page tabs on phones read like a path:  PROFILE › PROJECT › PERFORMANCES & EVENTS › ...  (underline = page you are on) */
+@media(max-width:700px){
+ .pnav .btns{gap:36px}
+ .pnav .btns .btn.g + .btn.g::before{content:"\203A";position:absolute;left:-23px;top:50%;transform:translateY(-52%);font:600 16px/1 var(--b);letter-spacing:0;color:#6c6c76;pointer-events:none}
+}
+
+/* v79 - phones: remove the long grey line under the page tabs; only the white underline under the CURRENT page stays */
+@media(max-width:700px){
+ .pnav .btns{border-bottom:0}
+ .pnav .btns .btn.g::after{bottom:0}
+}
+
+
+/* v81 - the Latest / Oldest sort bar (Video Reaction, Vlogs) now uses the SAME look as the Project filter (class ptabs): underlined text tabs on big screens, small swipe chips on phones. The old pill style was removed. */
+
+/* ===== v83: KHMER FONT IS NOW KANTUMRUY PRO (file inside the site: assets/fonts/KantumruyPro-Khmer-Variable.woff2, free SIL Open Font License) =====
+   Same idea as before: it is a file on your own website, so it always loads (the strict security rules allow only your own files + gstatic).
+   One variable file, weights 100-700 (400 regular, 500 medium, 600 semibold, 700 bold are used by the page).
+   unicode-range = Khmer letters only, so English letters and numbers keep their current fonts.
+   The three font lists near the top of this file (--kstack, --b, --d) now start with "Kantumruy Pro". Nokora stays as a backup in the lists below it only if you add it back. */
+@font-face{
+ font-family:"Kantumruy Pro";
+ font-style:normal;
+ font-weight:100 700;
+ font-display:swap;
+ src:url(assets/fonts/KantumruyPro-Khmer-Variable.woff2) format("woff2");
+ unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC;
+}
+
+/* ===== v84: PHONE MENU FOOTER (colour mode + language inside the hamburger menu) =====
+   Phones only (max-width 720px = the same width where the hamburger button appears). Above that the normal top bar is shown and this footer is hidden.
+   - The language button that used to sit next to the hamburger is hidden on phones; the language is chosen in the menu now (EN | KH).
+   */
+.navfoot{display:none}
+@media(max-width:720px){
+ header .lang{display:none}              /* language moved into the menu */
+ .burger{margin-left:auto}               /* keep the hamburger on the right now the language button is gone */
+ .navfoot{display:flex;justify-content:flex-end;align-items:center;gap:12px;position:fixed;left:28px;right:28px;bottom:max(24px,env(safe-area-inset-bottom));z-index:2}
+ .navfoot .seg{display:flex;border:1px solid #ffffff30;border-radius:999px;padding:3px;background:#ffffff10}
+ .navfoot .seg button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#8b9099;font:700 13px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+ .navfoot .seg button.on{background:#fff;color:#000}
+ .navfoot .seg button[aria-disabled=true]{cursor:default;opacity:.55}
+ }
+@media(max-width:360px){.navfoot{left:20px;right:20px}.navfoot .seg button{padding:0 11px;font-size:12px;letter-spacing:.08em}}
+
+/* smoother feel: language cross-fade, instant taps, gentle press feedback */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.navfoot .seg button{transition:background-color .3s,color .3s,transform .15s}
+.navfoot .seg button:active{transform:scale(.95)}
+
+/* ===== v88: LAPTOP FIT (screens 1000px and wider; phones and tablets are not affected) ===== */
+@media(min-width:1000px){
+ /* artist banner: leave room so the photo, name and description are seen together */
+ .abanner.has-img .bimg{max-height:max(360px,calc(100svh - 270px));object-fit:cover;object-position:50% 68%}
+ /* member page: the whole photo fits on screen and stays in view while the details scroll */
+ .mpgrid .mppic{width:min(100%,calc((100svh - 232px) * .8));min-width:300px;justify-self:center;position:sticky;top:110px}
+ /* contact: title on the left, form on the right */
+ section.mhead:has(>#cf),section.mhead:has(>.ok){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(40px,6vw,96px);align-content:start;align-items:start}
+ section.mhead:has(>#cf)>:is(h1,p),section.mhead:has(>.ok)>:is(h1,p){grid-column:1}
+ section.mhead>:is(#cf,.ok){grid-column:2;grid-row:1/span 3;width:100%;max-width:none}
+ section.mhead:has(>#cf){grid-template-rows:auto auto 1fr}
+}
+/* mouse and keyboard feedback */
+@media(hover:hover){.tabs button,.ptabs button,nav a.l,.lang button,.btn{transition:color .25s,background-color .25s,border-color .25s,transform .2s}
+ nav a.l:hover{transform:translateY(-1px)}}
+:is(a,button):focus-visible{outline:2px solid #9fc4ff;outline-offset:3px}
+
+/* ===== v89: KOREAN (Pretendard, stored in assets/fonts) ===== */
+@font-face{font-family:Pretendard;font-weight:45 920;font-style:normal;font-display:swap;src:url(assets/fonts/PretendardVariable.woff2) format("woff2-variations")}
+html[lang=ko]{--b:Pretendard,"Manrope",system-ui,sans-serif;--d:"Bricolage Grotesque",Pretendard,"Arial Black",sans-serif}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
+html[lang=ko] :is(h1,h2,h3){letter-spacing:-.01em;line-height:1.2}
+/* EN / KH / KR picker in the top bar */
+@media(min-width:721px){.lang{display:flex;gap:2px;padding:3px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff0d}
+ .lang button{padding:9px 12px;border:0;background:none;letter-spacing:.08em;color:#b8bcc4}
+ .lang button.on{background:#fff;color:#000}}
+@media(min-width:721px) and (max-width:900px){nav a.l{padding:12px 7px;font-size:11px;letter-spacing:.06em}.lang button{padding:8px;font-size:11px}}
+@media(max-width:360px){.navfoot .seg button{padding:0 12px}}
+/* v89: "THE GROUP" centred, and MEMBERS centred under it */
+@media(min-width:721px){
+ section.bio-sec{padding:clamp(56px,7vw,96px) 0}
+ .bio-sec .w.split{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+ .bio-sec h2{margin:0}
+ .bio-sec h2::after{content:"";display:block;width:48px;height:3px;margin:18px auto 0;background:currentColor}
+ .bio-sec p{max-width:58ch;margin:0 auto;font-size:clamp(17px,1.4vw,20px);line-height:1.8;text-wrap:balance}
+ .bio-sec+section{padding-top:clamp(48px,6vw,80px)!important}
+ .bio-sec+section h2{text-align:center}
+}
+
+/* ===== v90: LANGUAGE DROP-DOWN ===== */
+.lgd{position:relative;flex:none}
+.lgd button{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:40px;border:0;background:none;color:#fff;font:700 13px/1.6 var(--b);letter-spacing:.16em;cursor:pointer}
+.lgd-t{padding:0 4px}
+.lgd-t i{width:0;height:0;border:5px solid transparent;border-bottom:0;border-top:6px solid currentColor;transition:transform .3s}
+.lgd.open .lgd-t i{transform:rotate(180deg)}
+.lgd-m{position:absolute;right:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .25s,transform .25s,visibility .25s}
+.lgd.open .lgd-m{visibility:visible;opacity:1;transform:none}
+.lgd .lgd-m button{padding:0 4px;color:#9a9fa8;white-space:nowrap}
+.lgd .lgd-m button:hover,.lgd .lgd-m button:focus-visible{color:#fff}
+.lgd .lgd-m button.on{display:none}
+/* top bar: opens downward */
+.lgd-top{z-index:70;margin-left:10px}
+.lgd-top .lgd-t{padding:0 16px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14}
+.lgd-top .lgd-m{top:calc(100% + 10px);min-width:100%;padding:6px;border:1px solid #ffffff26;border-radius:16px;background:#141416f2;box-shadow:0 18px 40px #000a;transform:translateY(-6px)}
+.lgd-top .lgd-m button{justify-content:center;padding:0 16px;border-radius:10px}
+.lgd-top .lgd-m button:hover{background:#ffffff1a}
+/* phone menu: opens upward, plain text like the sample */
+.lgd-foot .lgd-t{font-size:13px;min-height:44px}
+.lgd-foot .lgd-t i{border-top:0;border-bottom:6px solid currentColor}
+.lgd-foot .lgd-m{bottom:100%;align-items:flex-end;transform:translateY(8px)}
+.lgd-foot .lgd-m button{font-size:13px;min-height:44px;min-width:64px}
+@media(max-width:720px){.lgd-top{display:none}}
+/* triangle stays pointing up in the phone menu */
+/* v92: top-bar language button uses the same arrow as BL4ZE C0AT / INHYEOL (text first, arrow after) */
+.lgd .lgd-t{gap:9px}
+.lgd .lgd-t i{order:2;width:11px;height:11px;border:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat}
+/* v93: phone menu list opens upward, so its arrow points up when closed and flips down when open */
+.lgd.lgd-foot .lgd-t i{transform:rotate(180deg)}
+.lgd.open.lgd-foot .lgd-t i{transform:none}
+/* v94: phone menu - language arrow in front of the label; no circles around the sub-menu arrows or the close cross */
+.lgd.lgd-foot .lgd-t i{order:0}
+@media(max-width:720px){
+ nav li.has>a.l::after,nav li.has.open>a.l::after{border-color:transparent!important;background-color:transparent!important;box-shadow:none!important}
+ .burger[aria-expanded=true],.burger[aria-expanded=true]:hover{border-color:transparent!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

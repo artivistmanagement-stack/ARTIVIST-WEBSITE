@@ -69,8 +69,11 @@ const vcard=(p,lead)=>`<a class="card" ${safeUrl(p.url)?`href="${esc(safeUrl(p.u
 /* time since upload, like YouTube ("4 days ago"). Needs d:'YYYY-MM-DD' on the video. */
 const ago=d=>{const t=Date.parse(d||'');if(!t)return'';const dy=Math.floor((Date.now()-t)/864e5);if(dy<0)return'';if(dy<1)return tr('ago.today');const f=(n,k)=>tr('ago.'+k+(n===1?'1':'n'),{n});return dy<7?f(dy,'d'):dy<30?f(Math.floor(dy/7),'w'):dy<365?f(Math.floor(dy/30),'m'):f(Math.floor(dy/365),'y')};
 /* YouTube-style video card (Video Reaction and Vlogs): picture with the length badge, round channel picture, 2-line title, channel name, views and time ago. Optional per video: dur:'8:01', views:'551'. Optional per artist: avatar:'assets/xxx.jpg'. */
+/* v69 AUTO "DAYS AGO" (like YouTube): counts the days from the upload date to TODAY every time the page opens (and every 2 minutes while it is open),
+   so "10 days ago" turns into "11 days ago" by itself. The full date ("Dec 10, 2026") stays as the small hover / long-press tooltip. */
+const agoL=d=>{if(!d)return'';const a=/^\d{4}-\d\d-\d\d$/.test(d)?d:(Date.parse(d)?ymd(Date.parse(d)):'');if(!a)return'';const U=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),dy=Math.round((U(ymd(Date.now()))-U(a))/864e5);if(dy<0)return'';if(dy<1)return tr('agol.today');const f=(n,k)=>tr('agol.'+k+(n===1?'1':'n'),{n});return dy<30?f(dy,'d'):dy<365?f(Math.floor(dy/30),'m'):f(Math.floor(dy/365),'y')}; /* days up to 29, then months, then years (no weeks: Dec 10 -> "11 days ago") */
 const PLAYI='<svg class="ycp" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-const ycm=(ch,v,d)=>{const g=ydate(d),k=v!==''&&v!=null?kfmt(v):'';return `<span class="ycn">${esc(ch)}</span>${k?`<span class="ycv">${esc(k)} ${esc(tr('vs.views'))}</span>`:''}${g?`<span class="ycw">${esc(g)}</span>`:''}`}; /* BL4ZE C0AT 🐾 · Dec 10, 2026 */
+const ycm=(ch,v,d)=>{const g=ydate(d),k=v!==''&&v!=null?kfmt(v):'';return `<span class="ycn">${esc(ch)}</span>${k?`<span class="ycv">${esc(k)} ${esc(tr('vs.views'))}</span>`:''}${g?`<span class="ycw" title="${esc(g)}">${esc(agoL(d)||g)}</span>`:''}`}; /* v69: shows "10 days ago" (tooltip = the full date) */ /* BL4ZE C0AT 🐾 · Dec 10, 2026 */
 const ycard=(a,p)=>{const ini=a.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),av=safeSrc(a.avatar),ch=a.channel||a.name;return `<a class="card yc" data-v="${ytId(p.url)}" data-d="${esc(p.d||'')}" data-views="${esc(p.views||'')}" data-ch="${esc(ch)}" ${safeUrl(p.url)?`href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer"`:'href="#" data-ph'}><div class="yct">${yt(p.url)}${p.dur?`<span class="ycd">${esc(p.dur)}</span>`:''}</div><div class="ycr"><span class="yca">${av?`<img src="${esc(av)}" alt="" loading="lazy">`:esc(ini)}</span><div class="yctx"><h3>${esc(p.t||'[Title]')}</h3><span class="ycm">${ycm(ch,'',p.d)}</span></div></div></a>`};
 /* ---- live YouTube numbers (only when YT_KEY is filled in) ---- */
 const kfmt=n=>{n=+n;if(!isFinite(n))return'';const f=(v,s)=>(v<10?v.toFixed(1).replace(/\.0$/,''):Math.round(v))+s;return n<1e3?String(n):n<1e6?f(n/1e3,'K'):n<1e9?f(n/1e6,'M'):f(n/1e9,'B')};
@@ -79,10 +82,16 @@ const YTC={};
 /* v62 FAST NO-KEY VIEW COUNTS: asks a free public service (returnyoutubedislikeapi.com) for the video's current view count.
    It answers in under a second and does not need an account or a key, so Popular works even when the mirror sites below are down.
    It only gives the view number (no title / date), so the title and date keep coming from your typed list or from the mirrors. */
-const rydOne=async id=>{try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6e3),r=await fetch('https://returnyoutubedislikeapi.com/votes?videoId='+encodeURIComponent(id),{signal:ac.signal});clearTimeout(tm);if(!r.ok)return;const j=await r.json();if(j&&j.viewCount!=null&&!j.deleted)YTC[id]={t:Date.now(),v:j.viewCount}}catch(e){}};
+/* v69 SAFE MERGE: every free source writes through putV(). A video's views only ever go UP, so putV keeps the HIGHEST number it has been given.
+   That way a source that is behind (the returnyoutubedislikeapi.com numbers are cached and can be days old) can never replace a fresher number. */
+const putV=(id,o)=>{const a=YTC[id]||{},v=Math.max(+o.v||0,+a.v||0);YTC[id]={...a,...o,t:Date.now(),v:v||undefined}};
+const rydOne=async id=>{try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6e3),r=await fetch('https://returnyoutubedislikeapi.com/votes?videoId='+encodeURIComponent(id),{signal:ac.signal});clearTimeout(tm);if(!r.ok)return;const j=await r.json();if(j&&j.viewCount!=null&&!j.deleted)putV(id,{v:j.viewCount})}catch(e){}};
+/* v69 LIVE NO-KEY SOURCE: yt.lemnoslife.com is a free copy of the official YouTube Data API that needs no key. It reads YouTube directly, so its numbers are live
+   (the date and title come with it). All the videos are asked in ONE request. If it is down, the other sources below still work. */
+const lemAll=async ids=>{try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8e3),r=await fetch('https://yt.lemnoslife.com/noKey/videos?part=snippet,statistics&id='+ids.map(encodeURIComponent).join(','),{signal:ac.signal});clearTimeout(tm);if(!r.ok)return;const j=await r.json();(j.items||[]).forEach(v=>putV(v.id,{v:v.statistics&&v.statistics.viewCount,pub:v.snippet&&v.snippet.publishedAt,title:v.snippet&&v.snippet.title,ch:v.snippet&&v.snippet.channelTitle}))}catch(e){}};
 const freeOne=async id=>{for(const h of FREE_MIRRORS){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6e3),r=await fetch(h+'/api/v1/videos/'+encodeURIComponent(id)+'?fields=title,author,viewCount,published,lengthSeconds',{signal:ac.signal});clearTimeout(tm);if(!r.ok)continue;const j=await r.json();if(j&&j.viewCount!=null){const L=+j.lengthSeconds||0,p=x=>String(x).padStart(2,'0');YTC[id]={t:Date.now(),v:j.viewCount,dur:L?(L>=3600?Math.floor(L/3600)+':'+p(Math.floor(L%3600/60))+':'+p(L%60):Math.floor(L/60)+':'+p(L%60)):'',pub:j.published?new Date(j.published*1e3).toISOString():'',title:j.title,ch:j.author};return}}catch(e){}}};
 const ytLive=async root=>{const cards=[...(root||document).querySelectorAll('.card.yc[data-v],.card.pj[data-v]')].filter(c=>c.dataset.v);if(!cards.length)return;const ids=[...new Set(cards.map(c=>c.dataset.v))],now=Date.now(),need=ids.filter(i=>!YTC[i]||now-YTC[i].t>1e5);
- if(!YT_KEY)await Promise.all(need.map(async i=>{await rydOne(i);if(!YTC[i])await freeOne(i)})); /* v62: fast service first, mirrors only as backup */else try{for(let i=0;i<need.length;i+=50){const q=need.slice(i,i+50),r=await fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&fields=items(id,statistics/viewCount,contentDetails/duration,snippet/publishedAt,snippet/title,snippet/channelTitle)&id='+q.join(',')+'&key='+encodeURIComponent(YT_KEY));if(!r.ok)throw new Error('YouTube API '+r.status);const j=await r.json();(j.items||[]).forEach(v=>{YTC[v.id]={t:now,v:v.statistics&&v.statistics.viewCount,dur:isoDur(v.contentDetails&&v.contentDetails.duration),pub:v.snippet&&v.snippet.publishedAt,title:v.snippet&&v.snippet.title,ch:v.snippet&&v.snippet.channelTitle}})}}catch(e){console.warn('Live YouTube numbers unavailable:',e.message);return}
+ if(!YT_KEY){await Promise.all([lemAll(need),...need.map(rydOne)]);await Promise.all(need.filter(i=>!YTC[i]).map(freeOne))} /* v69: live source + cached source together (highest number wins), the old mirror sites only if both failed */else try{for(let i=0;i<need.length;i+=50){const q=need.slice(i,i+50),r=await fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&fields=items(id,statistics/viewCount,contentDetails/duration,snippet/publishedAt,snippet/title,snippet/channelTitle)&id='+q.join(',')+'&key='+encodeURIComponent(YT_KEY));if(!r.ok)throw new Error('YouTube API '+r.status);const j=await r.json();(j.items||[]).forEach(v=>{YTC[v.id]={t:now,v:v.statistics&&v.statistics.viewCount,dur:isoDur(v.contentDetails&&v.contentDetails.duration),pub:v.snippet&&v.snippet.publishedAt,title:v.snippet&&v.snippet.title,ch:v.snippet&&v.snippet.channelTitle}})}}catch(e){console.warn('Live YouTube numbers unavailable:',e.message);return}
  cards.forEach(c=>{const d=YTC[c.dataset.v];if(!d)return;if(c.classList.contains('pj')){const h=c.querySelector('h3'),m=c.querySelector('.meta');if(h&&d.title)h.textContent=d.title;if(m&&d.pub)m.textContent=[c.dataset.lbl,pdate(d.pub.slice(0,10))].filter(Boolean).join(' · ');return} /* project cards: live title + real posted date */
   const th=c.querySelector('.yct');let b=c.querySelector('.ycd');if(d.dur&&th){if(!b){b=document.createElement('span');b.className='ycd';th.appendChild(b)}b.textContent=d.dur}
   const h3=c.querySelector('h3');if(h3&&d.title)h3.textContent=d.title; /* live title */
@@ -191,11 +200,11 @@ function applySort(g,anim){if(!g)return;const mode=g.dataset.sort||'latest',cs=[
  const sorted=cs.slice().sort(rank);
  if(sorted.some((c,i)=>c!==cs[i])||anim){[...sorted,...[...g.children].filter(c=>!sorted.includes(c))].forEach(c=>g.appendChild(c));
   if(anim){g.classList.remove('vsfx');void g.offsetWidth;g.classList.add('vsfx')}}}
-const vsort=n=>n>0?`<div class="vsort" role="group" aria-label="${esc(tr('vs.aria'))}">${[['latest','vs.latest'],['popular','vs.popular'],['oldest','vs.oldest']].map(([k,t],i)=>`<button type="button" data-s="${k}" aria-pressed="${i===0}">${esc(tr(t))}</button>`).join('')}</div>`:'';
+const vsort=n=>n>0?`<div class="vsort ptabs" role="group" aria-label="${esc(tr('vs.aria'))}">${[['latest','vs.latest'],['oldest','vs.oldest']].map(([k,t],i)=>`<button type="button" data-s="${k}" aria-pressed="${i===0}">${esc(tr(t))}</button>`).join('')}</div>`:'';
 const vgrid=(a,sec)=>{const l=byNew(sec==='vlogs'?(a.vlogs||[]):(a.reactions||[]));return vsort(l.length)+`<div class="grid agrid in" data-sort="latest"${a.id==='bl4ze-c0at'?` data-auto="${sec==='vlogs'?'vlogs':'reactions'}"`:''}>${l.length?l.map(p=>ycard(a,p)).join(''):empty(secName(SECS.find(x=>x[0]===sec)),trf('soon.h',SOONMSG[sec][0]),trf('soon.'+sec,SOONMSG[sec][1]))}</div>`};
 /* menu on Performances & Events. Add 'Workshops' (etc.) here, or give one artist its own list with perfcats:[...] */
 const PERFCATS=['Performances','Events'];
-const ptabs=(a,sec='project')=>{const cats=sec==='performances'?(a.perfcats||PERFCATS):pcatsOf(a);return `<div class="ptabs" role="group" aria-label="${tr(sec==='performances'?'pcats.aria.performances':'pcats.aria')}">${['ALL',...cats].map((c,i)=>`<button type="button" data-c="${c}" aria-pressed="${i===0}">${esc(pc(c))}</button>`).join('')}</div><div class="grid agrid" id="apg" data-id="${a.id}" data-sec="${sec}">${pcards(a,'ALL',sec)}</div>`};
+const ptabs=(a,sec='project')=>{const cats=sec==='performances'?(a.perfcats||PERFCATS):pcatsOf(a);return `<div class="ptabs" role="group" aria-label="${tr(sec==='performances'?'pcats.aria.performances':'pcats.aria')}">${['ALL',...cats].map((c,i)=>`<button type="button" data-c="${c}" aria-pressed="${i===0}" aria-label="${esc(pc(c))}"><span class="lf">${esc(pc(c))}</span><span class="ls">${esc(trf('pcs.'+c,pc(c)))}</span></button>`).join('')}</div><div class="grid agrid" id="apg" data-id="${a.id}" data-sec="${sec}">${pcards(a,'ALL',sec)}</div>`};
 const MF=['Stage name','Nationality','Zodiac sign','MBTI type','Music inspiration group','Inspiration dancer','Representative emoji / animal'];
 const mcard=(m,i,n,p)=>`<article class="mcard${p?'':' rv'}"><div class="mpic">${safeSrc(m.img)?`<img src="${esc(safeSrc(m.img))}" alt="${esc(m.v[0])}">`:ph()}</div><div class="mbody">${n?`<p class="mno">${tr('member')} ${String(i+1).padStart(2,'0')}</p>`:''}<h3>${esc(m.v[0])}</h3><p class="mh">${tr('mh')}</p><dl>${MF.map((l,k)=>`<div><dt>${trf('mf.'+k,l)}</dt><dd>${esc(m.v[k]||'[Add]')}</dd></div>`).join('')}</dl></div></article>`;
 /* Social links shown under each artist's name. Order: YouTube, Facebook page, Instagram, TikTok.
@@ -219,6 +228,7 @@ const ACTS=[
   avatar:'assets/bl4ze-avatar.jpg', channel:'BL4ZE C0AT 🐾', /* the round channel picture and the channel name shown on the YouTube-style cards (Video Reaction, Vlogs). The name may have an emoji, like on YouTube. No avatar = initials. No channel = the artist name. */
   /* The OLD banner is kept and hidden. To go back to it, delete the line below and remove the // at the start of the next line. */
   hero:'assets/bl4ze-banner-new.jpg',
+  hero4:true,   // phones: show the 4-panel photo as a 2x2 grid so all 4 members are visible (only for photos made of 4 panels)
   // hero:'assets/bl4ze-banner.jpg',
   /* BANNER PHOTO at the top of this artist's page (the animation stays on top of it). SAMPLE PHOTO for now: replace the file assets/bl4ze-banner.jpg with your official group photo (same name), or point to another file. Remove this line to go back to the animation only. Best: wide photo (about 2000 px wide), JPG under 800 KB. */
   social:[['YouTube','https://youtube.com/@tgt.bl4zec0at?si=5Wq8GDT1xWffliVm'],['Facebook','https://www.facebook.com/share/19k1u8ykYB/?mibextid=wwXIfr'],['Instagram','https://www.instagram.com/tgt.bl4zec0at?vrfl=MWU5MHhiYWVoaHVrNg%3D%3D'],['TikTok','https://www.tiktok.com/@wearebl4zec0at?_r=1&_t=ZS-9AW3DuJ1cy0']], /* BL4ZE C0AT social links, shown under the tagline */
@@ -239,7 +249,9 @@ const ACTS=[
        new:true / new:false              force the NEW badge on / off (otherwise it shows for 45 days after d)
      The members shown on the page are the ones in members:[...] below. */
   projects:[
-   {t:'[KPOP IN PUBLIC] B.A.P (비에이피) - One Shot (원샷)',c:'Group Project',url:'https://youtu.be/xbfz71d0PFc?si=sKGsaUPQ4vYX-Afo'}
+   {t:'[KPOP IN PUBLIC] B.A.P (비에이피) - One Shot (원샷)',c:'Group Project',url:'https://youtu.be/xbfz71d0PFc?si=sKGsaUPQ4vYX-Afo',
+    /* SAMPLE pictures so you can test the poster + group slider. Replace the 2 files in assets/projects/ with the official photos (same file names), or delete this line to get the grey placeholder back. */
+    poster:'assets/projects/one-shot-poster.jpg',group:'assets/projects/one-shot-group.jpg'}
   ],
   /* PERFORMANCES & EVENTS page (menu: ALL, Performances, Events). Nothing yet. To add one, remove the // and fill it in; c is 'Performances' or 'Events'.
      Each one gets the same card and own page as a project, so it accepts the same optional fields (id, d, videos, poster, group, guests, new).
@@ -308,6 +320,9 @@ const SOONMSG={
 const SECS=[['profile','Profile'],['project','Project'],['performances','Performances & Events'],['video-reaction','Video Reaction'],['vlogs','Vlogs']];
 const VALUES=[['Identity','Every artist keeps their own name, voice and direction.'],['Growth','Skills, opportunities and confidence develop together.'],['Care','A supportive home comes before any schedule.'],['Collaboration','Artists lift each other. Success is shared.']];
 
+/* Korean artist bios */
+ACTS.forEach(a=>{const k={'bl4ze-c0at':'춤을 향한 같은 열정에서 탄생한 BL4ZE C0AT은 개성과 창의성, 그리고 강렬한 에너지를 하나로 모읍니다. 서로 다른 스타일, 하나의 정체성으로 모든 동작과 무대를 우리만의 것으로 만듭니다.',
+ 'inhyeol':'INHYEOL은 캄보디아 프놈펜 출신의 크메르 보컬리스트이자 래퍼입니다. 노래와 랩뿐 아니라 댄스와 모델 활동도 무대에서 선보입니다.'}[a.id];if(k)a.i18n=Object.assign({},a.i18n,{ko:{bio:k}})});
 /* ---------- language helpers (translations live in i18n.js) ---------- */
 const pc=c=>trf('pcat.'+c,c);                 /* project category label */
 const secName=s=>trf('sec.'+s[0],s[1]);        /* Profile / Project / ... label */
@@ -368,7 +383,7 @@ async function refreshLatest(){try{const v=(await fetchRecent())[0];if(v&&v.id&&
 /* LATEST DROP: live data (DROP) -> else newest dated video in the BL4ZE C0AT lists below -> else the typed LATEST_DROP values */
 let DROP=null;
 const ymd=ms=>new Date(ms+7*36e5).toISOString().slice(0,10); /* date as seen in Cambodia (UTC+7) */
-const dropDate=d=>{const t=Date.parse(d||'');if(!t)return'';const o={day:'numeric',month:'short',year:'numeric',timeZone:'UTC'};try{return new Date(t).toLocaleDateString(LANG==='km'?'km-KH':'en-US',o)}catch(e){return String(d)}};
+const dropDate=d=>{const t=Date.parse(d||'');if(!t)return'';const o={day:'numeric',month:'short',year:'numeric',timeZone:'UTC'};try{return new Date(t).toLocaleDateString(LANG==='km'?'km-KH':LANG==='ko'?'ko-KR':'en-US',o)}catch(e){return String(d)}};
 const ydate=d=>{if(!d)return'';if(/^\d{4}-\d\d-\d\d$/.test(d))return dropDate(d);const t=Date.parse(d);return t?dropDate(ymd(t)):''}; /* typed 'YYYY-MM-DD' or live YouTube time -> 'Dec 10, 2026' */
 const dropFallback=()=>{const a=ACTS.find(x=>x.id==='bl4ze-c0at');if(!a)return null;
  const l=[...(a.projects||[]),...(a.reactions||[]),...(a.vlogs||[]),...(a.perfs||[])].filter(p=>p.d&&p.t&&ytId(p.url)).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
@@ -456,10 +471,10 @@ act:(id,sec,item)=>{const a=ACTS.find(x=>x.id===id);if(!a)return P.nf();const g=
     Until then the animated dark background shows. The breadcrumb stays at the top of the banner; the name, tagline and social links sit just below it. */
  /* name + tagline + social links: ON the banner photo when the artist has a hero photo, otherwise in their own strip below the banner */
  const nameBlock=`<h1 class="big">${words(esc(a.name))}</h1><p class="atag">${txt(a,'tag')}</p>${socialRow(a)}`;
- const banner=`<section class="hero abanner${safeSrc(a.hero)?' has-img':''}" aria-label="${esc(a.name)}"><div class="stage"></div><div class="spot"></div><div class="spot b"></div>${STAR()}<canvas aria-hidden="true"></canvas>${safeSrc(a.hero)?`<img class="bimg" src="${esc(safeSrc(a.hero))}" alt="${esc(a.name)}" style="object-position:${/^\d{1,3}%\s\d{1,3}%$/.test(a.heroPos||'')?a.heroPos:'50% 40%'}">`:''}<div class="w herocrumb">${crumbHTML(a,'profile')}</div>${safeSrc(a.hero)?`<div class="w bintro"><h1 class="big">${words(esc(a.name))}</h1></div>`:''}</section>`;
- const intro=safeSrc(a.hero)?`<section class="aintro aintro-photo"><div class="w"><p class="atag">${txt(a,'tag')}</p>${socialRow(a)}</div></section>`:`<section class="aintro"><div class="w">${nameBlock}</div></section>`;
+ const banner=`<section class="hero abanner${safeSrc(a.hero)?' has-img':''}" aria-label="${esc(a.name)}"><div class="stage"></div><div class="spot"></div><div class="spot b"></div>${STAR()}<canvas aria-hidden="true"></canvas>${safeSrc(a.hero)&&a.hero4?`<div class="hgrid" aria-hidden="true">${[0,1,2,3].map(i=>`<i style="background-image:url('${esc(safeSrc(a.hero))}');background-position:${(i*100/3).toFixed(2)}% 46%"></i>`).join('')}</div>`:''}${safeSrc(a.heroM)?`<img class="bimg-m" src="${esc(safeSrc(a.heroM))}" alt="${esc(a.name)}" style="object-position:50% 30%">`:''}${safeSrc(a.hero)?`<img class="bimg" src="${esc(safeSrc(a.hero))}" alt="${esc(a.name)}" style="object-position:${/^\d{1,3}%\s\d{1,3}%$/.test(a.heroPos||'')?a.heroPos:'50% 40%'}">`:''}<div class="w herocrumb">${crumbHTML(a,'profile')}</div>${safeSrc(a.hero)?`<div class="w bintro"><h1 class="big">${words(esc(a.name))}</h1></div>`:''}</section>`;
+ const intro=safeSrc(a.hero)?`<section class="aintro aintro-photo"><div class="w"><p class="atag">${txt(a,'tag')}</p><p class="abio-m">${txt(a,'bio')}</p>${socialRow(a)}</div></section>`:`<section class="aintro"><div class="w">${nameBlock}</div></section>`;
  return banner+intro+
- `<section class="${g?'':'light'}"><div class="w split"><h2 class="mid rv">${g?tr('act.group'):tr('act.artist')}</h2><div class="rv"><p>${txt(a,'bio')}${unavail(a)}</p></div></div></section>
+ `<section class="light bio-sec"><div class="w split"><h2 class="mid rv">${g?tr('act.group'):tr('act.artist')}</h2><div class="rv"><p>${txt(a,'bio')}${unavail(a)}</p></div></div></section>
  ${g?`<section style="padding-top:0"><div class="w"><h2 class="mid rv" style="margin-bottom:30px">${tr('act.members')}</h2>${mwall(a)}</div></section>`:`<section><div class="w"><h2 class="mid rv" style="margin-bottom:30px">${tr('act.meet',{name:'<span class="nm">'+esc(a.name)+'</span>'})}</h2>${mwall(a)}</div></section>`}
  `+nav('profile')},
 projects:()=>`<section class="mhead w"><h1 class="big">${words(tr('proj.h'))}</h1><div class="tabs" role="group" aria-label="${tr('filter')}">${['All','BL4ZE C0AT','INHYEOL','Collaborations','Performances and Events'].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${c}">${trf('pf.'+c,c)}</button>`).join('')}</div><div class="grid" id="pg"></div></section>`,
@@ -502,12 +517,19 @@ function after(){
   const on=t=>{const cx=r=>r.left+r.width/2,hc=cx(t.getBoundingClientRect());mw.dataset.h=1;ts.forEach(o=>{o.classList.toggle('hv',o===t);o.style.setProperty('--sx',o===t?'0px':(cx(o.getBoundingClientRect())<hc?'-16px':'16px'))})};
   const off=()=>{delete mw.dataset.h;ts.forEach(o=>{o.classList.remove('hv');o.style.removeProperty('--sx')})};
   ts.forEach(t=>{t.addEventListener('mouseenter',()=>{if(HV.matches)on(t)});t.addEventListener('mouseleave',off);t.addEventListener('focus',()=>on(t));t.addEventListener('blur',off)})}
- const vs=document.querySelector('.vsort');if(vs){const g=vs.nextElementSibling;vs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;vs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.dataset.sort=b.dataset.s;applySort(g,true)})}
- const pt=document.querySelector('.ptabs');if(pt){const ag=$('#apg'),ac=ACTS.find(x=>x.id===ag.dataset.id);
+ const vs=document.querySelector('.vsort');if(vs){const g=vs.nextElementSibling;
+  /* gliding underline / white chip: same trick as the Project tabs (CSS variables --ix --iw --iy --ih) */
+  const vp=()=>{const on=vs.querySelector('[aria-pressed=true]');if(!on)return;vs.style.setProperty('--ix',on.offsetLeft+'px');vs.style.setProperty('--iw',on.offsetWidth+'px');vs.style.setProperty('--iy',on.offsetTop+'px');vs.style.setProperty('--ih',on.offsetHeight+'px')};
+  vp();if(window.ResizeObserver){const ro=new ResizeObserver(vp);ro.observe(vs);vs.querySelectorAll('button').forEach(x=>ro.observe(x))}else addEventListener('resize',vp);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>vs.classList.add('ready')));
+  vs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;vs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vp();g.dataset.sort=b.dataset.s;applySort(g,true)})}
+ const pt=document.querySelector('.ptabs:not(.vsort)');if(pt){const ag=$('#apg'),ac=ACTS.find(x=>x.id===ag.dataset.id);
   /* gliding bar / pill: copy the selected tab's position and size into CSS variables (the CSS does the moving) */
   const place=()=>{const on=pt.querySelector('[aria-pressed=true]');if(!on)return;
    pt.style.setProperty('--ix',on.offsetLeft+'px');pt.style.setProperty('--iw',on.offsetWidth+'px');
-   pt.style.setProperty('--iy',on.offsetTop+'px');pt.style.setProperty('--ih',on.offsetHeight+'px')};
+   pt.style.setProperty('--iy',on.offsetTop+'px');pt.style.setProperty('--ih',on.offsetHeight+'px');
+   /* keep the selected chip fully visible inside the swipe row */
+   const L=on.offsetLeft,R=L+on.offsetWidth;if(L<pt.scrollLeft+8)pt.scrollTo({left:L-8,behavior:'smooth'});else if(R>pt.scrollLeft+pt.clientWidth-40)pt.scrollTo({left:R-pt.clientWidth+40,behavior:'smooth'})};
   place();
   /* re-place whenever sizes change (rotate phone, resize window, fonts finish loading, language switch) */
   if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(pt);pt.querySelectorAll('button').forEach(x=>ro.observe(x))}
@@ -530,7 +552,8 @@ function after(){
     ag.classList.remove('out');void ag.offsetWidth;ag.classList.add('in')},RM?0:170)});
   ag.addEventListener('click',e=>{if(e.target.closest('[data-ph]'))e.preventDefault();const m=e.target.closest('[data-more]');if(m)ag.innerHTML=pcards(ac,pt.querySelector('[aria-pressed=true]').dataset.c,ag.dataset.sec,(+m.dataset.n||6)+6)})}
  const pjp=document.querySelector('.pjpage');if(pjp)pjInit(pjp);
- document.querySelectorAll('.pnav').forEach(n=>{const p=n.previousElementSibling;if(p&&!p.classList.contains('light'))p.style.paddingBottom='0'});
+ document.querySelectorAll('.pnav').forEach(n=>{const bt=n.querySelector('.btns'),cu=bt&&bt.querySelector('[aria-current]');if(cu)bt.scrollLeft=Math.max(0,cu.offsetLeft-(bt.clientWidth-cu.offsetWidth)/2); /* open with the current page tab in view */
+  const p=n.previousElementSibling;if(p&&!p.classList.contains('light'))p.style.paddingBottom='0'});
  document.querySelectorAll('.btns a[aria-current]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})}));
  document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault()}));
  /* member photo: tilts toward the mouse with a moving light + shine (mouse only, off when the device asks for less motion) */
@@ -583,8 +606,8 @@ function applyStatic(){document.documentElement.lang=LANG;
  document.querySelectorAll('[data-i18n-title]').forEach(e=>e.setAttribute('title',tr(e.dataset.i18nTitle)));
  const md=document.getElementById('metaDesc');if(md)md.content=tr('desc');
  applyLatest();
- /* ONE switch button that always offers the OTHER language: on English it reads "KH", on Khmer it reads "EN" */
- const lb=document.getElementById('langBtn');if(lb){const to=LANG==='en'?'km':'en';lb.dataset.lang=to;lb.lang=to;if(!lb.firstElementChild)lb.innerHTML='<span class="ll"></span>';lb.firstElementChild.textContent=to==='km'?'KH':'EN';lb.setAttribute('aria-label',tr('lang.to.'+to))}}
+ /* mark the current language (EN / KH / KR) in the top bar and the phone menu */
+ document.querySelectorAll('[data-l]').forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on)b.closest('.lgd').querySelector('.lgd-cur').textContent=b.textContent})}
 /* Khmer has no capitals, italics or letter-spacing, so any element that holds Khmer text gets the class "kh"
    and style.css switches those effects off for it (and gives it Khmer-friendly size and line-height). */
 const KH=/[\u1780-\u17FF]/;
@@ -593,37 +616,26 @@ function markKhmer(){document.querySelectorAll('.kh').forEach(e=>e.classList.rem
   if([...e.childNodes].some(n=>n.nodeType===3&&KH.test(n.nodeValue))||(/^H[1-6]$/.test(e.tagName)&&KH.test(e.textContent)))e.classList.add('kh')})}
 new MutationObserver(markKhmer).observe(document.body,{childList:true,subtree:true,characterData:true});
 let langBusy=false;
-/* The switch is a short choreography instead of a hard cut:
-   1) the button label rolls away + a thin light bar sweeps across the top, the page fades down
-   2) the text is swapped while hidden (same scroll position, form values kept)
-   3) the page, menu and footer fade back up one block after another, and the new label rolls in */
-function setLang(l){if(!I18N[l]||l===LANG||langBusy)return;
- const swap=()=>{LANG=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
-  const y=scrollY,fm=document.getElementById('cf'),vals=fm?Object.fromEntries(new FormData(fm)):null; /* keep what the visitor already typed */
-  document.body.classList.add('relang'); /* no replay of the entrance animations */
-  applyStatic();buildDD();route(true); /* re-draws the current page in place: no reload, same address */
+/* Smooth language switch: the old page cross-fades straight into the new one (no blank gap).
+   Scroll position, typed form text and the open phone menu are all kept. */
+function setLang(l){if(!I18N[l]||l===LANG||langBusy)return;langBusy=true;
+ const B=document.body,nav=$('#nav');
+ const swap=async()=>{LANG=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+  const y=scrollY,open=nav.classList.contains('open'),fm=document.getElementById('cf'),vals=fm?Object.fromEntries(new FormData(fm)):null;
+  B.classList.add('relang');applyStatic();buildDD();route(true);
+  if(open){nav.classList.add('open');$('.burger').setAttribute('aria-expanded',true)}
   if(vals){const f=document.getElementById('cf');if(f)for(const k in vals){const i=f.elements[k];if(i)i.value=vals[k]}}
-  scrollTo(0,y);markKhmer()};
- if(RM){swap();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('relang')));return}
- langBusy=true;const B=document.body,lb=document.getElementById('langBtn'),ll=lb.firstElementChild,E='cubic-bezier(.22,1,.36,1)';
- const bar=document.createElement('div');bar.id='langbar';B.appendChild(bar);
- B.classList.add('lf-out');
- const outA=ll&&ll.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-80%)',opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});
- lb.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'});
- setTimeout(()=>{
-  swap();
-  if(outA)outA.cancel();
-  const ll2=lb.firstElementChild;
-  if(ll2)ll2.animate([{transform:'translateY(80%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:380,easing:E});
-  const stag=(list,step,cap)=>list.forEach((e,i)=>e.style.setProperty('--i',Math.min(i*step,cap)));
-  stag([...app.children],90,450);
-  stag([...document.querySelectorAll('nav>ul>li')],55,300);
-  stag([...document.querySelectorAll('footer .fgrid>*, footer .fbar')],70,350);
-  B.classList.remove('lf-out');B.classList.add('lf-in');
-  setTimeout(()=>{B.classList.remove('lf-in','relang');bar.remove();langBusy=false;
-   document.querySelectorAll('[style*="--i"]').forEach(e=>e.style.removeProperty('--i'))},1250);
- },300)}
-document.getElementById('langBtn').addEventListener('click',e=>setLang(e.currentTarget.dataset.lang));
+  markKhmer();scrollTo({top:y,behavior:'instant'});
+  /* wait (briefly) for fonts and on-screen pictures so nothing pops in after the fade */
+  const imgs=[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight});
+  await Promise.race([Promise.all([document.fonts.ready,...imgs.map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,350))])};
+ const done=()=>{B.classList.remove('relang');langBusy=false};
+ if(RM){swap().finally(done);return}
+ if(document.startViewTransition){document.startViewTransition(swap).finished.finally(done);return}
+ /* older browsers: simple soft fade */
+ const els=[app,$('footer')],fade=(a,b)=>els.map(e=>e.animate([{opacity:a},{opacity:b}],{duration:220,easing:'ease',fill:'forwards'}));
+ const out=fade(1,0);out[0].finished.then(swap).finally(()=>{out.forEach(a=>a.cancel());fade(0,1).forEach(a=>a.finished.then(()=>a.cancel()));done()})}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 applyStatic();
 refreshLatest();setInterval(()=>{if(!document.hidden)refreshLatest()},3e5); /* Latest drop: check YouTube now, then every 5 minutes while the page is open */
 
@@ -636,3 +648,10 @@ const endIntro=()=>{intro.classList.add('out');try{sessionStorage.setItem('av',1
 route();
 /* the intro always plays in full (even if the visitor's device has reduced-motion on), until it finishes or SKIP is pressed */
 if(seen)intro.remove();else{document.documentElement.style.overflow='hidden';addEventListener('message',e=>{const fr=document.getElementById('introFrame');if(fr&&e.source===fr.contentWindow&&e.data==='artivist-intro-done')endIntro()});setTimeout(endIntro,15000) /* the intro tells us when it is done; 15s is only a safety net */}
+/* Esc closes the phone menu */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('.burger').click();$('.burger').focus()}});
+/* language drop-down (top bar and phone menu): tap to open; closes after a choice, a tap outside, or Esc */
+const closeLang=()=>document.querySelectorAll('.lgd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.lgd-t').setAttribute('aria-expanded',false)});
+addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.lgd-t'),d=t&&t.parentNode,was=d&&d.classList.contains('open');closeLang();
+ if(d&&!was){d.classList.add('open');t.setAttribute('aria-expanded',true)}},true);
+addEventListener('keydown',e=>{const d=document.querySelector('.lgd.open');if(e.key==='Escape'&&d){e.stopImmediatePropagation();closeLang();d.querySelector('.lgd-t').focus()}},true);
