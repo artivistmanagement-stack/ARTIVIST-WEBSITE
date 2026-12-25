@@ -1192,10 +1192,6 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* ===== v88: LAPTOP FIT (screens 1000px and wider; phones and tablets are not affected) ===== */
 @media(min-width:1000px){
- /* artist banner: leave room so the photo, name and description are seen together */
- .abanner.has-img .bimg{max-height:max(360px,calc(100svh - 270px));object-fit:cover;object-position:50% 68%}
- /* member page: the whole photo fits on screen and stays in view while the details scroll */
- .mpgrid .mppic{width:min(100%,calc((100svh - 232px) * .8));min-width:300px;justify-self:center;position:sticky;top:110px}
  /* contact: title on the left, form on the right */
  section.mhead:has(>#cf),section.mhead:has(>.ok){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(40px,6vw,96px);align-content:start;align-items:start}
  section.mhead:has(>#cf)>:is(h1,p),section.mhead:has(>.ok)>:is(h1,p){grid-column:1}
@@ -1265,3 +1261,26 @@ html[lang=ko] :is(h1,h2,h3){letter-spacing:-.01em;line-height:1.2}
  nav li.has>a.l::after,nav li.has.open>a.l::after{border-color:transparent!important;background-color:transparent!important;box-shadow:none!important}
  .burger[aria-expanded=true],.burger[aria-expanded=true]:hover{border-color:transparent!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* v95: LAPTOP AND BIG SCREENS ONLY - show every profile picture whole, in its own proportions (no cropping) */
+@media(min-width:1000px){
+ .abanner.has-img .bimg{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+}
+/* v97: cursor dot (laptop / big screens only; see smooth.js) */
+#cdot{display:none}
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+ #cdot{display:block;position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f7f5ef;mix-blend-mode:difference;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s,scale .25s}
+ #cdot.show{opacity:1}
+ #cdot.big{scale:1.8}
+}
+/* v98: LAPTOP AND BIG SCREENS ONLY - one fixed photo size (3:4, up to 500px wide) for every profile.
+   Member photos are 3:4, so they fill it exactly. A square photo (INHYEOL) is kept whole, sits at the bottom,
+   and the space above it is filled with its own off-white background. */
+@media(min-width:1000px){
+ .mpgrid .mppic{width:min(100%,500px);aspect-ratio:3/4!important;height:auto;justify-self:center;background:#edecea}
+ .mpgrid .mppic img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 100%!important}
+}
+/* v101: Khmer small text was hard to read. This draws Khmer letters 16% larger in paragraphs, lists and form labels only (headings unchanged). */
+@font-face{font-family:"KhmerText";font-weight:100 900;font-display:swap;size-adjust:116%;src:url(assets/fonts/Nokora-Variable.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}
+html[lang=km] :is(p,li,dt,dd,th,td,label,.meta){font-family:"KhmerText",var(--b)!important;line-height:1.85}
+html[lang=km] :is(p,li){text-wrap:pretty}

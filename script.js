@@ -270,7 +270,7 @@ const ACTS=[
   vlogs:[
    {d:'2026-04-23',t:'[KPOP EVENT VLOG] ATEEZ (Yun-Hwa) Birthday 🎂 Event in Cambodia',url:'https://youtu.be/FzWCJkRmE6A?si=E9toyfB-koKSu2_0'}
   ],
-  bio:'Born from a shared passion for dance, BL4ZE C0AT brings together individuality, creativity, and raw energy. Different styles, one identity making every move and every performance uniquely ours.',
+  bio:'BL4ZE C0AT started with one thing we all love: dance. We each have our own style and plenty of energy, and together we make every move and every stage our own.',
   members:[{img:'assets/members/somnyia.jpg',v:['Somnyia','🇰🇭','♓️-♈️ CUSP','ENFP-T','TEEN TOP, BTS, ATEEZ','Xin Liu, Yeji, Noze','💧 / 🦉']},{img:'assets/members/pantherr.jpg',v:['Pantherr','🇰🇭','♏️','ENTP-T','MÅNESKIN, ATEEZ, PLAVE, EVAN LEE','Michael Jackson, Jung Kook, Jimin, Mingi Song','🔥 / 🦊']},{img:'assets/members/go-go.jpg',v:['GO GO','🇰🇭','♌️','INFP-T','ATEEZ','Choi San, Bada Lee','🌪️ / 🦝']},{img:'assets/members/hongkai.jpg',v:['Hongkai','🇰🇭','♏️','INFP-T','BTS, ATEEZ, TXT','Michael Jackson, Jimin, J-Hope, Soobin, Yunho','🛘 / 🦡']}]},
  {id:'inhyeol',name:'INHYEOL',tag:'One artist. One voice.',type:'solo',
   w:31, /* width of the home-page photo in %. Bigger number = bigger photo. If you change it, set BL4ZE C0AT's w to 1.5 x this so both photos stay the same height. */
@@ -289,7 +289,7 @@ const ACTS=[
    perfs:[
     {t:'Title of the performance or event',c:'Performances',d:'2026-12-04',url:'https://youtu.be/XXXXXXXXXXX'}
    ], */
-   bio:'INHYEOL is a Khmer vocalist and rapper from Phnom Penh, Cambodia. Alongside singing and rap, the artist also brings dance and modeling to the stage.', /* short bio written from the artist profile card: replace it with the official biography whenever you like */
+   bio:'INHYEOL is a Khmer vocalist and rapper from Phnom Penh, Cambodia. Besides singing and rapping, INHYEOL also dances and models.', /* short bio written from the artist profile card: replace it with the official biography whenever you like */
   members:[{img:'assets/inhyeol-photo.jpg',v:['INHYEOL','🇰🇭','♍️','ISFJ','NCT 127','Taeyong (NCT 127)','✴️ / 🐻‍❄️']}]}]; /* from the artist profile card: Khmer, Virgo, ISFJ, inspired by Taeyong (NCT 127) and Freddie Mercury, rep emoji ✴️, mascot polar bear */
 /* ---------- SAMPLE CONTENT (for review) ----------
    SHOW_SAMPLES = true  : every menu (Project categories, Performances & Events, Video Reaction, Vlogs) shows grey SAMPLE cards
@@ -321,8 +321,8 @@ const SECS=[['profile','Profile'],['project','Project'],['performances','Perform
 const VALUES=[['Identity','Every artist keeps their own name, voice and direction.'],['Growth','Skills, opportunities and confidence develop together.'],['Care','A supportive home comes before any schedule.'],['Collaboration','Artists lift each other. Success is shared.']];
 
 /* Korean artist bios */
-ACTS.forEach(a=>{const k={'bl4ze-c0at':'춤을 향한 같은 열정에서 탄생한 BL4ZE C0AT은 개성과 창의성, 그리고 강렬한 에너지를 하나로 모읍니다. 서로 다른 스타일, 하나의 정체성으로 모든 동작과 무대를 우리만의 것으로 만듭니다.',
- 'inhyeol':'INHYEOL은 캄보디아 프놈펜 출신의 크메르 보컬리스트이자 래퍼입니다. 노래와 랩뿐 아니라 댄스와 모델 활동도 무대에서 선보입니다.'}[a.id];if(k)a.i18n=Object.assign({},a.i18n,{ko:{bio:k}})});
+ACTS.forEach(a=>{const k={'bl4ze-c0at':'BL4ZE C0AT은 춤이 좋다는 마음 하나로 시작했어요. 스타일은 저마다 다르지만 함께 에너지를 쏟으며 모든 동작과 무대를 우리만의 것으로 만들어요.',
+ 'inhyeol':'INHYEOL은 캄보디아 프놈펜 출신의 크메르 보컬리스트이자 래퍼입니다. 노래와 랩은 물론 춤과 모델 활동도 하고 있어요.'}[a.id];if(k)a.i18n=Object.assign({},a.i18n,{ko:{bio:k}})});
 /* ---------- language helpers (translations live in i18n.js) ---------- */
 const pc=c=>trf('pcat.'+c,c);                 /* project category label */
 const secName=s=>trf('sec.'+s[0],s[1]);        /* Profile / Project / ... label */
@@ -620,7 +620,7 @@ let langBusy=false;
    Scroll position, typed form text and the open phone menu are all kept. */
 function setLang(l){if(!I18N[l]||l===LANG||langBusy)return;langBusy=true;
  const B=document.body,nav=$('#nav');
- const swap=async()=>{LANG=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+ const swap=async()=>{LANG=l;try{sessionStorage.setItem(LANG_KEY,l)}catch(e){}
   const y=scrollY,open=nav.classList.contains('open'),fm=document.getElementById('cf'),vals=fm?Object.fromEntries(new FormData(fm)):null;
   B.classList.add('relang');applyStatic();buildDD();route(true);
   if(open){nav.classList.add('open');$('.burger').setAttribute('aria-expanded',true)}
